@@ -2,19 +2,76 @@
 
 [![skills.sh](https://skills.sh/b/sefodotdev/skills)](https://skills.sh/sefodotdev/skills)
 
-My agent skills for doing real engineering with coding agents — especially
-inside [T3 Code](https://t3.codes), the open-source control plane that runs
-Claude Code, Codex, Cursor, and friends in one interface.
+My agent skills for real engineering with coding agents — built to run
+inside [T3 Code](https://t3.codes), the open-source control plane that
+orchestrates Claude Code, Codex, Cursor, and other agents across threads,
+delegation, and git worktrees.
 
-This repo is a working collection, not a fresh take: it combines
-[Matt Pocock's skills](https://github.com/mattpocock/skills) (the
-grill → spec → tickets → implement pipeline), the
-[pstack](https://github.com/backnotprop/pstack) skills (principles,
-interrogation, and review loops), and a set of orchestration skills
-written for multi-agent work in T3 Code.
+Most of the skills here are ones you already know: the
+[Matt Pocock](https://github.com/mattpocock/skills) engineering pipeline
+and the [pstack](https://github.com/backnotprop/pstack) methods. What this
+repo adds is the missing layer — three skills that make those specialists
+work *together* under one coordinator instead of competing for the wheel.
 
-The skills are small, composable, and meant to be hacked on. They work
-with any model. Make them your own.
+## The engineering trio
+
+```
+you ──► engineering-orchestrator ──► engineering-planner ──► engineering-executor
+        owns the lifecycle               resolves uncertainty            ships verified work
+```
+
+Three skills, three roles, one contract. The orchestrator is the sole
+entry point; the planner and executor are subordinate specialists that
+can never re-route the task or start a second coordinator.
+
+### `engineering-orchestrator` — the coordinator
+
+You describe an outcome; it does the engineering classification. It
+inspects the repo (git state, AGENTS.md, tracker setup, lifecycle),
+assigns size/risk/uncertainty, picks exactly one lifecycle route, enforces
+the approval gates (one-way doors, destructive ops, deploys, merges),
+delegates through T3 Code, and personally verifies delivery before
+accepting it — a worker's summary is never proof.
+
+It also owns the **specialist routing matrix**: which Matt/Pstack skill
+gets invoked at which phase, so e.g. `implement-spec` is never wrapped in
+a second swarm, Wayfinder tickets only ever carry `wayfinder:*` labels,
+and Higgsfield media skills stay bounded creative producers that don't
+get to make architecture decisions.
+
+### `engineering-planner` — the thinking phase
+
+Called only when the orchestrator routes to planning. It resolves *only
+material* uncertainty — using the lightest adequate procedure: Matt's
+`grill-with-docs` for unsettled requirements, `wayfinder` for destinations
+too big for one session, `prototype` for runnable design questions,
+`research` for external facts; pstack's `how`/`why`/`architect`/`arena`/
+`blast-radius`/`interrogate` selectively for technical unknowns. Then it
+produces artifacts only when they earn their cost: an issue comment for
+XS/S work, `to-spec` → `to-tickets` for L work. It returns a
+decision-complete handoff and never writes product code.
+
+### `engineering-executor` — the delivery phase
+
+Executes the approved contract only: validates scope against the issue,
+works on a task branch or T3-bound worktree (never the default branch),
+picks exactly one implementation owner — Matt's `implement` for one
+ticket, `implement-spec` for an approved graph, `diagnosing-bugs` for
+hard bugs, `tdd` for planned features — applies pstack principles where
+their trigger matches, runs independent review (`code-review` +
+`interrogate`/`show-me-your-work`), and returns evidence: diff, exact
+test results, PR link. No scope expansion, no self-certified "done".
+
+### Why this shape
+
+The individual skills are great procedures, but left loose they fight:
+two coordinators, a planner that starts implementing, an executor that
+re-litigates settled decisions, a swarm wrapped around `implement-spec`'s
+own swarm. The trio fixes that with explicit authority boundaries —
+orchestrator owns lifecycle and acceptance, planner owns uncertainty,
+executor owns delivery — while T3 Code supplies the mechanics: child
+threads, isolated worktrees, cross-provider delegation, and one-button
+PRs.
 
 ## Installation
 
@@ -32,61 +89,27 @@ your project so teammates get the same versions; update later with
 To try a skill without installing it:
 
 ```bash
-npx skills@latest use sefodotdev/skills --skill tdd
+npx skills@latest use sefodotdev/skills --skill engineering-orchestrator
 ```
 
-## Why these skills exist
-
-Agents are fast, but fast and wrong is still wrong. Most of these skills
-exist to fix the same handful of failure modes I kept hitting.
-
-### #1: The agent didn't do what I wanted
-
-You describe a change, the agent builds something plausible, and it's not
-what you meant. The fix is a **grilling session** — making the agent
-interview you until every branch of the design tree is resolved.
-
-- `grilling` / `grill-with-docs` — relentless interview; the docs variant
-  also sharpens your project's `GLOSSARY.md` and ADRs as it goes
-- `to-spec` / `to-tickets` — turn the conversation into a spec and
-  tracer-bullet tickets once you're aligned
-
-### #2: The agent drowns in your project's language
-
-Drop an agent into a repo and it guesses at jargon for a week. The fix is
-a shared language: `domain-modeling` maintains a glossary and ADRs the
-agent actually reads, and `writing-for-agents` keeps `AGENTS.md`/skill
-docs tight enough to be used.
-
-### #3: The code doesn't work
-
-Alignment isn't enough — the agent still needs feedback loops. `tdd`
-forces red-green-refactor at agreed seams, `diagnosing-bugs` wraps
-debugging in a gated loop instead of guess-and-check, and
-`principle-prove-it-works` bans declaring done on a proxy.
-
-### #4: Everything becomes a ball of mud
-
-Agents accelerate entropy as much as code. `codebase-design`,
-`improve-codebase-architecture`, `architect`, and the
-`principle-*` skills push back: deep modules, clean seams, illegal
-states unrepresentable, and `blast-radius` / `interrogate` to prove a
-change is safe before it ships.
-
-### #5: One agent session isn't enough
-
-Big work outlives a context window. `wayfinder` plans huge efforts as a
-map of decision tickets; `implement-spec` fans implementer subagents
-across the ready frontier; and the `engineering-orchestrator` /
-`engineering-planner` / `engineering-executor` trio routes work through
-T3 Code's delegation and worktree model so planning, execution, and
-review stay separate.
+Start any engineering task by invoking `engineering-orchestrator` — it
+routes to the right specialists itself.
 
 ## Reference
 
-### Engineering workflow
+### T3 Code orchestration (this repo's core)
 
-The Matt Pocock pipeline: align → spec → tickets → implement → review.
+- **engineering-orchestrator** — sole entry point: inspect, classify, route, approve-gate, delegate via T3, accept delivery
+- **engineering-planner** — resolve material uncertainty, produce approved specs and GitHub work items, no product code
+- **engineering-executor** — implement approved scope, verify, independent review, PR-ready evidence
+- **ai-preference-memory** — capture corrections into a global preferences file, propagate into `AGENTS.md`
+- **context7-mcp** — up-to-date library/framework docs via Context7
+- **find-skills** — discover and install skills from the ecosystem
+- **publish-html-plan** — publish an HTML plan/report to a hosted archive *(personal workflow — needs its own setup)*
+
+### Engineering workflow (Matt Pocock)
+
+The pipeline the trio routes into: align → spec → tickets → implement → review.
 
 - **grilling** — interview the user relentlessly until the design tree is resolved
 - **grill-with-docs** — same, plus builds `GLOSSARY.md` and ADRs inline
@@ -129,19 +152,6 @@ The Matt Pocock pipeline: align → spec → tickets → implement → review.
 - **principle-separate-before-serializing-shared-state** — eliminate sharing before serializing
 - **principle-type-system-discipline** — make illegal states unrepresentable
 - **setup-pstack** — configure which models pstack roles use and at what reasoning budget
-
-### T3 Code orchestration
-
-Skills that drive T3 Code's multi-agent model: threads, delegation,
-worktrees, and cross-provider handoffs.
-
-- **engineering-orchestrator** — sole entry point for engineering work: classify, route, coordinate GitHub + T3 delegation, enforce approvals
-- **engineering-planner** — planning specialist: resolve requirements and uncertainty, produce approved specs and work items
-- **engineering-executor** — delivery specialist: implement approved scope, verify, get independent review, prep the PR
-- **ai-preference-memory** — capture corrections and rejected output into a global preferences file, propagate into `AGENTS.md`
-- **context7-mcp** — up-to-date library/framework docs via Context7
-- **find-skills** — discover and install skills from the ecosystem
-- **publish-html-plan** — publish an HTML plan/report to a hosted archive *(personal workflow — needs its own setup)*
 
 ### Design, mobile, and media
 
