@@ -1,52 +1,50 @@
 # Fleet
 
-A collection of agent skills. Each top-level directory is one skill: a folder
-containing a `SKILL.md` file (with `name` and `description` frontmatter)
-plus any supporting files such as `references/`, `scripts/`, `agents/`, or
-extra Markdown docs.
+A collection of agent skills, installable with the
+[`skills`](https://skills.sh) CLI (`npx skills`).
+
+Each top-level directory is one skill: a folder containing a `SKILL.md`
+file (with `name` and `description` frontmatter) plus any supporting files
+such as `references/`, `scripts/`, `agents/`, or extra Markdown docs.
 
 ## Install
 
-Clone the repo, then run the sync script to install every skill into your
-local AI tool skill directories:
+From this repository:
 
 ```bash
-git clone <this-repo> fleet
-cd fleet
-python3 syncSkills.py
+npx skills add <owner>/<repo>          # this repo, once published
+npx skills add . -g                    # or from a local clone, globally
 ```
 
-By default this syncs to the skill directories used by the locally installed
-shared agents, Codex, Claude, Cursor, OpenCode, and Antigravity. Missing tool
-directories are skipped; it only manages skill names that exist in this repo
-and never deletes unrelated installed skills.
+Useful flags:
 
-Preview what would change without writing anything:
+- `-l` / `--list` — list the skills in the repo without installing
+- `-s, --skill <names>` — install only specific skills (`'*'` for all)
+- `-a, --agent <agents>` — pick target agents (`'*'` for all detected)
+- `-g, --global` — install at user level instead of project level
+- `--copy` — copy files instead of symlinking
+- `-y` — skip confirmation prompts
+
+Install everything for every detected agent non-interactively:
 
 ```bash
-python3 syncSkills.py --dry-run
+npx skills add <owner>/<repo> --all
 ```
 
-Install into custom locations instead of (or in addition to checking) the
-defaults:
-
-```bash
-python3 syncSkills.py --target ~/.agents/skills --target /path/to/other/skills
-```
-
-Re-running the script is safe: unchanged skills are reported as `unchanged`,
-modified ones as `updated`, and new ones as `installed`.
+The CLI writes a `skills-lock.json` in the consuming project so installs
+are reproducible (`npx skills experimental_install` restores from it) and
+updatable (`npx skills update`).
 
 ## Test a skill before installing
 
-1. **Dry run** — `python3 syncSkills.py --dry-run` verifies every skill
-   directory is discovered and reports what would be installed.
-2. **Install to a scratch target** —
-   `python3 syncSkills.py --target /tmp/my-skills` then inspect or point a
-   tool at that directory.
-3. **Invoke it** — start a new agent session in a project and ask for the
-   skill by name or by a trigger phrase from its `description` in
-   `SKILL.md`.
+1. **List what the repo ships** — `npx skills add . -l` discovers every
+   skill and prints its description.
+2. **Try without installing** — `npx skills use . --skill <name>` generates
+   a prompt for one skill without installing it.
+3. **Install to a scratch project** — clone this repo into a temp
+   directory, run `npx skills add . -g` there or with `--copy`, then start
+   an agent session and invoke the skill by name or by a trigger phrase
+   from its `description`.
 
 ## Layout
 
@@ -58,4 +56,4 @@ modified ones as `updated`, and new ones as `installed`.
   scripts/            # optional: executable helpers
 ```
 
-Skill directory names must be unique — the installer rejects duplicates.
+Skill directory names must be unique — installers reject duplicates.
