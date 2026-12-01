@@ -12,7 +12,7 @@ such as `references/`, `scripts/`, `agents/`, or extra Markdown docs.
 From this repository:
 
 ```bash
-npx skills add <owner>/<repo>          # this repo, once published
+npx skills add sefodotdev/fleet
 npx skills add . -g                    # or from a local clone, globally
 ```
 
@@ -28,7 +28,7 @@ Useful flags:
 Install everything for every detected agent non-interactively:
 
 ```bash
-npx skills add <owner>/<repo> --all
+npx skills add sefodotdev/fleet --all
 ```
 
 The CLI writes a `skills-lock.json` in the consuming project so installs
