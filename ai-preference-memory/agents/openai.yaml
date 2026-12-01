@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI Preference Memory"
+  short_description: "Learn globally and guide each current project"
+  default_prompt: "Use $ai-preference-memory to capture this correction globally and apply its lesson to the current project's AGENTS.md."

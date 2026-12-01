@@ -1,0 +1,4 @@
+interface:
+  display_name: "Publish HTML Plan"
+  short_description: "Archive plans and return their public URL"
+  default_prompt: "Use $publish-html-plan to publish this HTML report and return its direct public plan URL."
