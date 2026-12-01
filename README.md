@@ -9,9 +9,17 @@ delegation, and git worktrees.
 
 Most of the skills here are ones you already know: the
 [Matt Pocock](https://github.com/mattpocock/skills) engineering pipeline
-and the [pstack](https://github.com/backnotprop/pstack) methods. What this
+and the [pstack](https://github.com/chhoumann/t3-pstack) methods. What this
 repo adds is the missing layer — three skills that make those specialists
 work *together* under one coordinator instead of competing for the wheel.
+
+### Credits
+
+- **Matt Pocock** — [mattpocock/skills](https://github.com/mattpocock/skills): the grill → spec → tickets → implement pipeline (`grilling`, `to-spec`, `to-tickets`, `implement`, `implement-spec`, `tdd`, `code-review`, `wayfinder`, `domain-modeling`, and friends)
+- **pstack** — [chhoumann/t3-pstack](https://github.com/chhoumann/t3-pstack): principles, interrogation, and review loops (`architect`, `arena`, `blast-radius`, `interrogate`, `principle-*`, `show-me-your-work`, and friends)
+
+The `engineering-orchestrator` / `engineering-planner` / `engineering-executor`
+trio and the supporting orchestration skills are original to this repo.
 
 ## The engineering trio
 
