@@ -9,14 +9,15 @@ delegation, and git worktrees.
 
 Most of the skills here are ones you already know: the
 [Matt Pocock](https://github.com/mattpocock/skills) engineering pipeline
-and the [pstack](https://github.com/chhoumann/t3-pstack) methods. What this
+and the [t3-pstack](https://github.com/chhoumann/t3-pstack) methods — the
+T3 Code adaptation of pstack, not the original upstream. What this
 repo adds is the missing layer — three skills that make those specialists
 work *together* under one coordinator instead of competing for the wheel.
 
 ### Credits
 
 - **Matt Pocock** — [mattpocock/skills](https://github.com/mattpocock/skills): the grill → spec → tickets → implement pipeline (`grilling`, `to-spec`, `to-tickets`, `implement`, `implement-spec`, `tdd`, `code-review`, `wayfinder`, `domain-modeling`, and friends)
-- **pstack** — [chhoumann/t3-pstack](https://github.com/chhoumann/t3-pstack): principles, interrogation, and review loops (`architect`, `arena`, `blast-radius`, `interrogate`, `principle-*`, `show-me-your-work`, and friends)
+- **t3-pstack** — [chhoumann/t3-pstack](https://github.com/chhoumann/t3-pstack): the T3 Code adaptation of pstack (not the original upstream) — principles, interrogation, and review loops (`architect`, `arena`, `blast-radius`, `interrogate`, `principle-*`, `show-me-your-work`, and friends)
 
 The `engineering-orchestrator` / `engineering-planner` / `engineering-executor`
 trio and the supporting orchestration skills are original to this repo.
@@ -53,7 +54,7 @@ Called only when the orchestrator routes to planning. It resolves *only
 material* uncertainty — using the lightest adequate procedure: Matt's
 `grill-with-docs` for unsettled requirements, `wayfinder` for destinations
 too big for one session, `prototype` for runnable design questions,
-`research` for external facts; pstack's `how`/`why`/`architect`/`arena`/
+`research` for external facts; t3-pstack's `how`/`why`/`architect`/`arena`/
 `blast-radius`/`interrogate` selectively for technical unknowns. Then it
 produces artifacts only when they earn their cost: an issue comment for
 XS/S work, `to-spec` → `to-tickets` for L work. It returns a
@@ -65,7 +66,7 @@ Executes the approved contract only: validates scope against the issue,
 works on a task branch or T3-bound worktree (never the default branch),
 picks exactly one implementation owner — Matt's `implement` for one
 ticket, `implement-spec` for an approved graph, `diagnosing-bugs` for
-hard bugs, `tdd` for planned features — applies pstack principles where
+hard bugs, `tdd` for planned features — applies t3-pstack principles where
 their trigger matches, runs independent review (`code-review` +
 `interrogate`/`show-me-your-work`), and returns evidence: diff, exact
 test results, PR link. No scope expansion, no self-certified "done".
@@ -142,7 +143,7 @@ The pipeline the trio routes into: align → spec → tickets → implement → 
 - **retro** — suggest environment improvements after a session
 - **teach** — teach the user a concept over multiple sessions in this workspace
 
-### pstack methods
+### t3-pstack methods
 
 - **architect** — sketch types, signatures, and module structure before code
 - **arena** — spawn N parallel candidates, pick a base, graft the winners' parts in
