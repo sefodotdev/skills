@@ -1,12 +1,12 @@
-# Fleet
+# Skills
 
-[![skills.sh](https://skills.sh/b/sefodotdev/fleet)](https://skills.sh/sefodotdev/fleet)
+[![skills.sh](https://skills.sh/b/sefodotdev/skills)](https://skills.sh/sefodotdev/skills)
 
 My agent skills for doing real engineering with coding agents — especially
 inside [T3 Code](https://t3.codes), the open-source control plane that runs
 Claude Code, Codex, Cursor, and friends in one interface.
 
-This repo is a working fleet, not a fresh take: it combines
+This repo is a working collection, not a fresh take: it combines
 [Matt Pocock's skills](https://github.com/mattpocock/skills) (the
 grill → spec → tickets → implement pipeline), the
 [pstack](https://github.com/backnotprop/pstack) skills (principles,
@@ -19,9 +19,9 @@ with any model. Make them your own.
 ## Installation
 
 ```bash
-npx skills@latest add sefodotdev/fleet            # pick skills and agents interactively
-npx skills@latest add sefodotdev/fleet --all      # everything, every detected agent
-npx skills@latest add sefodotdev/fleet -l         # just list what's inside
+npx skills@latest add sefodotdev/skills            # pick skills and agents interactively
+npx skills@latest add sefodotdev/skills --all      # everything, every detected agent
+npx skills@latest add sefodotdev/skills -l         # just list what's inside
 ```
 
 Works with Claude Code, Codex, Cursor, OpenCode, Devin, and any other
@@ -32,7 +32,7 @@ your project so teammates get the same versions; update later with
 To try a skill without installing it:
 
 ```bash
-npx skills@latest use sefodotdev/fleet --skill tdd
+npx skills@latest use sefodotdev/skills --skill tdd
 ```
 
 ## Why these skills exist
