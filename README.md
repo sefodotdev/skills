@@ -183,7 +183,7 @@ The pipeline the trio routes into: align → spec → tickets → implement → 
 ## Layout
 
 ```
-<skill-name>/
+skills/<skill-name>/
   SKILL.md            # required: frontmatter (name, description) + instructions
   agents/openai.yaml  # optional: per-tool invocation policy
   references/         # optional: docs loaded on demand
