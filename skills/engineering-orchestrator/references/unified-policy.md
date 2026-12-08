@@ -26,6 +26,8 @@ No subordinate skill may silently change the selected lifecycle or create a seco
 | Matt `implement-spec` | Approved multi-ticket graph | Executor | Owns integration branch, per-ticket contexts/worktrees, merging/frontier and final review; no other swarm |
 | Matt `code-review` | Every substantive implementation PR or risk-appropriate review | Executor | Independent review against standards and spec; not implementer self-review |
 | Matt `pr` | PR preparation | Executor | Does not merge |
+| Project `verify-*` skill | Any user-visible change | Executor | Runtime proof (screenshot, transcript, response body); supplements review, does not replace it |
+| `setup-verification-skill` | Project has no scripted way to drive the app | Orchestrator, as its own setup step | One-time generator, not a per-task step |
 | Pstack `how` / `why` | Existing behavior / rationale | Planner or executor | Treat rationale as inference unless documented |
 | Pstack `architect` / `arena` | Boundary design / materially competing approaches | Planner | `arena` only when options differ meaningfully; adapt harness-specific model behavior to T3 |
 | Pstack `blast-radius` | Impact unclear or high coupling | Planner/executor | Risk analysis, not substitute for tests |
@@ -47,6 +49,10 @@ No subordinate skill may silently change the selected lifecycle or create a seco
 ## TDD and review
 
 Matt TDD is canonical for planned feature work. Pstack TDD supplies restraint: a test is not mandatory when no reliable seam exists or the harness cost is disproportionate. Prefer behavior-level tests. For bug fixes, add a regression test when a cheap meaningful reproduction exists. Avoid ambiguous same-name `tdd` and `teach` skills; invoke canonical Matt skill by path/name only after verifying the active skill resolution.
+
+## Verification evidence
+
+Tests assert what someone thought to assert. For user-visible work, acceptance needs runtime evidence from the project's verification skill: the real app driven the way a user drives it, captured at a path the executor cites. A diff plus green tests is not acceptance for user-visible behavior. When a project has no verification skill, the gap is recorded and `setup-verification-skill` is recommended as its own setup step, never improvised mid-task.
 
 Matt `code-review` is the default review method. Pstack `interrogate` is for high-stakes independent challenge, not a replacement. Pstack `show-me-your-work` asks for runtime/artifact evidence. All review findings must be classified as proven, likely, or speculative; fix valid defects and rerun checks.
 
