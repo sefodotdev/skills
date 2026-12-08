@@ -154,11 +154,11 @@ A provider or model change never resets phase. If the incoming context has no ac
 Do not trust worker summaries alone. Inspect final diff and acceptance criteria; verify test commands/results; review runtime evidence for user-visible work; confirm issue/PR state and links; identify remaining risks. Run a project `verify-*` skill only when its feature map covers the changed surface. If no skill covers it, record that gap and recommend `setup-verification-skill`; accept only what available evidence supports. Do not merge or deploy without explicit approval.
 
 Before reporting completion, verify the acceptance checklist:
-- workflow state file exists and its phase is `accepted` (or the task was XS/S, or an M task that never required a state file under line 38);
+- any required workflow state file exists and is in phase `accepted`;
 - every implementation issue is linked from its PR (closing keyword or tracker-native link) and vice versa;
 - issues and PRs carry the repo's configured labels (`size:`, `risk:`, `type:`, `change:` or equivalent taxonomy);
 - all child/thread IDs and delegation ledger entries are recorded;
-- for user-visible work, runtime evidence exists at its recorded path (or the coverage gap is recorded in the workflow state);
+- for user-visible work, runtime evidence exists at its recorded path; when no covering verification skill exists, record the coverage gap in the workflow state if one exists, or in the completion report if no workflow state was required;
 - local commits are pushed and the PR head matches the verified commit — "committed locally" is not "delivered".
 
 Report status precisely: distinguish **implemented locally**, **verified**, and **delivered to PR/tracker**. Never describe work as done on a PR when the commits have not been pushed.
