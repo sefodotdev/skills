@@ -26,6 +26,7 @@ Without changing files, establish:
 4. Lifecycle: greenfield, active development, or production.
 5. Configured tracker guide, GitHub repo, labels, issue templates, existing issues/PRs.
 6. Relevant implementation paths and test seams.
+7. Whether a project verification skill exists (a project-local `verify-*` skill with a feature map) for the user-visible surface this task touches.
 
 Do not call a repo empty based on a sparse tree alone. Check git history/remotes/manifests. Preserve all pre-existing user changes.
 
@@ -65,7 +66,7 @@ Explain consequential decisions briefly. Use Matt `teach` only when the user ask
 
 ## 8. Accept delivery
 
-Do not trust a worker's summary alone. Inspect final diff, verify acceptance criteria, check exact test commands/results, confirm issue/PR state and labels, note remaining risks, and identify any approval still needed. Never claim an operation succeeded without confirmation. Do not merge/deploy unless explicitly approved.
+Do not trust a worker's summary alone. Inspect final diff, verify acceptance criteria, check exact test commands/results, confirm issue/PR state and labels, note remaining risks, and identify any approval still needed. For user-visible work, inspect the runtime evidence the executor returned against the acceptance criteria: a diff plus green tests does not accept it. If the project has no verification skill, record that gap, accept only what the evidence supports, and recommend `setup-verification-skill` as a separate setup step. Never claim an operation succeeded without confirmation. Do not merge/deploy unless explicitly approved.
 
 ## Specialist routing
 
@@ -86,7 +87,8 @@ Do not invoke a specialist just because the skill is installed. Use it only when
 
 
 - Planner: Matt `wayfinder`, `grill-with-docs`, `prototype`, `research`, `domain-modeling`, `to-spec`, `to-tickets`; Pstack `how`, `why`, `architect`, `arena`, `blast-radius`, `interrogate` selectively.
-- Executor: Matt `implement`, `implement-spec`, `diagnosing-bugs`, `tdd`, `code-review`, `pr`; Pstack principles, `show-me-your-work`, `interrogate` selectively.
+- Executor: Matt `implement`, `implement-spec`, `diagnosing-bugs`, `tdd`, `code-review`, `pr`; Pstack principles, `show-me-your-work`, `interrogate` selectively; the project's `verify-*` skill for runtime proof.
+- Setup (not per task): `setup-verification-skill` when a project has no scripted way to drive its app.
 - Post-work: Matt `retro` for meaningful builds/failures; Pstack `reflect`/`correct` only for durable/repeated lessons.
 
 Do not invoke Pstack `poteto-mode` or `swarm` as an alternate top-level coordinator. See `references/unified-policy.md` for conflict resolution.
