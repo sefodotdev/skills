@@ -158,7 +158,7 @@ Before reporting completion, verify the acceptance checklist:
 - every implementation issue is linked from its PR (closing keyword or tracker-native link) and vice versa;
 - issues and PRs carry the repo's configured labels (`size:`, `risk:`, `type:`, `change:` or equivalent taxonomy);
 - all child/thread IDs and delegation ledger entries are recorded;
-- for user-visible work, runtime evidence exists at its recorded path; when no covering verification skill exists, record the coverage gap in the workflow state if one exists, or in the completion report if no workflow state was required;
+- for user-visible work, runtime evidence exists at its recorded path, or, when no verification skill covers the change, the coverage gap is recorded in the workflow state if one exists or in the completion report if no workflow state was required;
 - local commits are pushed and the PR head matches the verified commit — "committed locally" is not "delivered".
 
 Report status precisely: distinguish **implemented locally**, **verified**, and **delivered to PR/tracker**. Never describe work as done on a PR when the commits have not been pushed.
@@ -168,6 +168,6 @@ Report status precisely: distinguish **implemented locally**, **verified**, and 
 Planner: Matt `wayfinder`, `grill-with-docs`, `prototype`, `research`, `domain-modeling`, `to-spec`, `to-tickets`; Pstack `how`, `why`, `architect`, `arena`, `blast-radius`, `interrogate` selectively.
 
 Executor: Matt `implement`, `implement-spec`, `diagnosing-bugs`, `tdd`, `code-review`, `pr`; relevant installed Pstack principles, `show-me-your-work`, `interrogate` selectively; project `verify-*` skill for covered user-visible surfaces.
-Setup (one-time per project): `setup-verification-skill` when no project-local verification skill covers the app's user-visible surfaces. Use `maintain-verification-skill` when the app has changed since the last coverage pass.
+Setup (one-time per project): `setup-verification-skill` when no project-local verification skill covers the app's user-visible surfaces. Use `maintain-verification-skill` on request. Run it automatically only when the app has changed since the last coverage pass and the project-documented maintenance cadence is due; if no cadence is documented, run it only on request.
 
 Post-work: Matt `retro` for meaningful failures/builds; Pstack `reflect`/`correct` for durable/repeated lessons. Never invoke Pstack `poteto-mode` as an alternate coordinator.
