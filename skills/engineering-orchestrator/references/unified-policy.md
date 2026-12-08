@@ -1,73 +1,56 @@
-# Unified policy and specialist contract
-
-This file resolves workflow overlap. It is subordinate to user decisions and repository rules, but authoritative over the generic routing of individual Matt/Pstack specialist skills.
+# Unified specialist integration policy
 
 ## Ownership
 
-| Decision/work | Sole owner | Specialists may do |
-|---|---|---|
-| Lifecycle, size/risk/uncertainty, route, approval gates | Orchestrator | Supply findings only |
-| Requirements, research, architecture, spec, issue graph | Planner | Run named bounded planning procedure |
-| Implementation strategy for approved scope, verification, review, PR | Executor | Run named bounded execution procedure |
-| Ticket graph execution | Matt `implement-spec` once selected | Its own implementer/merger/review lifecycle |
-| Final acceptance and user-facing status | Orchestrator | Report evidence |
+- Custom `engineering-orchestrator`: only lifecycle coordinator; classification, routing, delegation, state, approval, tracker and final acceptance.
+- Custom `engineering-planner`: planning only; requirements, architecture, spec, proposed tickets.
+- Custom `engineering-executor`: approved implementation, verification, review, commits and PR preparation.
+- T3: runtime execution/delegation/worktree mechanics only, based on live instructions.
+- Matt/Pstack: bounded specialist methods only.
 
-No subordinate skill may silently change the selected lifecycle or create a second plan/ticket graph.
+## Specialist matrix
 
-## Specialist decision table
-
-| Specialist | Trigger | Owner | Boundary |
+| Need | Specialist | Owner | Constraint |
 |---|---|---|---|
-| Matt `wayfinder` | Huge/foggy effort beyond one session | Planner | Decision map only; one non-research ticket per session; `wayfinder:*` labels only; hand off when route clear |
-| Matt `grill-with-docs` | Existing-repo requirements interview needed | Planner | User answers product questions; don't grill clear work |
-| Matt `to-spec` | Decisions settled and spec warranted | Planner | Synthesize, don't re-interview |
-| Matt `to-tickets` | Multi-session/workstream work | Planner | Vertical slices; show dependencies/granularity for approval |
-| Matt `implement` | One approved issue/ticket | Executor | One ticket, fresh context, TDD where appropriate, verify, code-review, commit |
-| Matt `implement-spec` | Approved multi-ticket graph | Executor | Owns integration branch, per-ticket contexts/worktrees, merging/frontier and final review; no other swarm |
-| Matt `code-review` | Every substantive implementation PR or risk-appropriate review | Executor | Independent review against standards and spec; not implementer self-review |
-| Matt `pr` | PR preparation | Executor | Does not merge |
-| Pstack `how` / `why` | Existing behavior / rationale | Planner or executor | Treat rationale as inference unless documented |
-| Pstack `architect` / `arena` | Boundary design / materially competing approaches | Planner | `arena` only when options differ meaningfully; adapt harness-specific model behavior to T3 |
-| Pstack `blast-radius` | Impact unclear or high coupling | Planner/executor | Risk analysis, not substitute for tests |
-| Pstack `interrogate` | High-consequence proposal or decision | Planner/executor | Challenge panel, not default review on trivial work |
-| Matt `codebase-design` | Meaningful module/interface design or architecture friction | Planner | Deep-module guidance; avoid turning it into a mandatory redesign for every task |
-| Higgsfield `higgsfield-generate` | Requested image, video, audio, or 3D asset generation | Planner selects; executor integrates | Generation specialist only; no authority over application architecture or lifecycle |
-| Higgsfield `higgsfield-websites` | User explicitly chooses a Higgsfield-platform website/app/game | Planner selects; executor validates | Platform-specific build path; never silently replace an existing project's stack |
-| Higgsfield `higgsfield-video-explainer` | Requested narrated video explainer | Planner selects; executor integrates if app-bound | Video production workflow only |
-| Higgsfield `higgsfield-brandkit` | Requested brand identity/brand collateral | Planner selects; executor integrates if app-bound | Brand production only; preserve user-approved brand facts/assets |
-| Higgsfield `higgsfield-product-photoshoot` | Requested product photography | Planner selects; executor integrates | Product image production only |
-| Higgsfield `higgsfield-marketplace-cards` | Requested marketplace listing visuals | Planner selects; executor integrates | Marketplace visual production only |
-| Higgsfield `higgsfield-youtube-thumbnail` | Requested YouTube thumbnail | Planner selects | Thumbnail production only |
-| Higgsfield `higgsfield-soul-id` | Explicit character/identity workflow need | Planner selects | Use only for its defined identity workflow |
-| Pstack `show-me-your-work` | Risky claim needs concrete proof | Executor | Evidence-based verification, not style review |
-| Matt `teach` | User asks/accepts learning | Orchestrator routes | Single canonical teaching workflow; preserve Matt workspace |
-| Matt `retro` | Meaningful build or workflow failure | Orchestrator | Improvement review, not automatic every task |
-| Pstack `reflect` / `correct` | Repeated/durable process failure | Orchestrator | Suggest structural lesson; do not run reflexively |
+| Huge/foggy destination | Matt `wayfinder` | Planner | Planning only; respect original map/ticket semantics |
+| Existing-repo requirements interview | Matt `grill-with-docs` | Planner | User owns product decisions |
+| Settled decisions → spec | Matt `to-spec` | Planner | Synthesis, not another interview |
+| Spec → vertical ticket graph | Matt `to-tickets` | Planner | Show dependencies and obtain approval before publishing |
+| Runnable spike / external facts | Matt `prototype` / `research` | Planner | Time-box; report evidence |
+| Domain vocabulary | Matt `domain-modeling` | Planner | Avoid invented concepts |
+| Existing behavior/rationale | Pstack `how` / `why` | Planner/executor | Label inferred rationale as inference |
+| Boundary design | Pstack `architect` | Planner | No premature abstraction |
+| Competing designs | Pstack `arena` | Planner | Adapt only to live-supported T3 models/subagents; otherwise sequential comparison |
+| Impact | Pstack `blast-radius` | Planner/executor | Not a substitute for tests |
+| One ticket | Matt `implement` | Executor | One bounded issue, fresh context when supported |
+| Ticket graph | Matt `implement-spec` | Executor | Owns graph/worktrees/integration frontier/final review |
+| Bug diagnosis | Matt `diagnosing-bugs` | Executor | Reproduction before theorizing |
+| TDD | Matt `tdd` | Executor | Canonical for planned feature work; Pstack restraint applies |
+| Independent review | Matt `code-review` | Executor | Default substantive review |
+| Challenge panel | Pstack `interrogate` | Planner/executor | High-consequence decisions only |
+| Proof | Pstack `show-me-your-work` / `principle-prove-it-works` | Executor | Concrete artifact/runtime evidence |
+| User-visible runtime check | Project `verify-*` skill | Executor | Run only when its feature map covers the changed surface; cite captured evidence |
+| Verification setup | `setup-verification-skill` | Orchestrator | One-time project setup when no project-local verification skill covers the user-facing app |
+| PR | Matt `pr` | Executor | Does not merge |
+| Teaching | Matt `teach` | Orchestrator routes | Canonical; preserve workspace |
+| Retro | Matt `retro`; Pstack `reflect`/`correct` | Orchestrator | Durable/repeated lessons only |
 
-## TDD and review
+## Non-negotiable conflict resolutions
 
-Matt TDD is canonical for planned feature work. Pstack TDD supplies restraint: a test is not mandatory when no reliable seam exists or the harness cost is disproportionate. Prefer behavior-level tests. For bug fixes, add a regression test when a cheap meaningful reproduction exists. Avoid ambiguous same-name `tdd` and `teach` skills; invoke canonical Matt skill by path/name only after verifying the active skill resolution.
+- One coordinator per phase. Never start `poteto-mode` as a second coordinator.
+- `implement-spec` owns its ticket graph. Never wrap it in Pstack `swarm` or another graph coordinator.
+- `wayfinder` is planning only. When route clear, hand off to `to-spec`, then `to-tickets` if decomposition is useful.
+- `grill-with-docs` resolves requirements; `to-spec` synthesizes settled decisions; `to-tickets` decomposes.
+- Matt `teach` is canonical. Avoid ambiguous duplicate `teach` names.
+- Matt `tdd` is canonical for planned features. Pstack TDD supplies restraint about costly/brittle tests. Avoid ambiguous duplicate names.
+- Matt `code-review` is normal review. Pstack `interrogate` is not a replacement.
+- Never modify upstream Matt/Pstack skills as part of this package.
+- Do not assume all optional Pstack principles are installed; use only when present and relevant.
 
-Matt `code-review` is the default review method. Pstack `interrogate` is for high-stakes independent challenge, not a replacement. Pstack `show-me-your-work` asks for runtime/artifact evidence. All review findings must be classified as proven, likely, or speculative; fix valid defects and rerun checks.
+## Verification evidence
 
-## Tracker precedence
+For user-visible work, tests supplement runtime evidence from a project verification skill whose feature map covers the changed surface. A diff plus green tests is insufficient acceptance evidence by itself. When no project skill covers the surface, record the gap and recommend `setup-verification-skill` as a separate setup step. Store routine captures in the project's ignored `.verify/`; publish selected evidence with the PR when reviewers need to inspect it.
 
-The repository's `docs/agents/issue-tracker.md` defines tracker operations and Wayfinder implementation. The user's preferred tracker is GitHub. Do not assume labels or hierarchy until this guide is read. Use `gh` where the guide requires native GitHub functionality. MCP may be used for a distinct capability. Never perform duplicate mutations through both. If setup is absent, use Matt `setup-matt-pocock-skills` explicitly; do not guess tracker syntax.
+## Provider neutrality
 
-## Pstack harness adaptation
-
-Pstack was written primarily for Cursor. In T3/Codex:
-- Do not invoke `poteto-mode` as a second coordinator.
-- Do not assume `poteto-agent`, Cursor `Task`, Cursor model slugs, Cursor effort syntax, or `~/.cursor` paths.
-- Read `~/.agents/pstack-models.md` only if present and relevant; use a configured model only if T3 advertises it as available.
-- Preserve `arena`'s comparative method only when its runner/model requirements can be met by current T3 capabilities. Otherwise run a smaller valid panel or conduct a sequential comparison and disclose the adaptation.
-- Keep Pstack principle skills as design/verification guidance, not another lifecycle.
-
-
-## Deep-module design and verification
-
-For meaningful feature or architecture work, prefer cohesive deep modules: substantial implementation hidden behind small, stable, intention-revealing interfaces. Depth is not file size, and this is not a mandate for monoliths or broad refactors. Planner considers boundaries and interface contracts when they materially affect the design; executor preserves those boundaries and tests observable behavior through public interfaces where practical. Retain lower-level tests when they cover unique logic. When replacing shallow internals, replace tests coupled only to the old decomposition with tests of the new contract. Use integration/E2E tests for important cross-boundary journeys, not as a blanket per-module requirement. Follow repository lint/typecheck/test policy; do not invent universal strict-lint requirements.
-
-## Higgsfield specialist boundary
-
-Higgsfield skills are optional creative-production specialists, not workflow authorities. The orchestrator routes only when the requested output matches a skill's documented purpose. Planner defines an asset contract and chooses the relevant specialist. Executor integrates and verifies generated assets in the target app. Read the selected skill and its referenced files before invocation; obey its CLI/model contracts, approvals, account/credit rules, and output requirements. Check actual tool/model availability rather than assuming it. Do not let a Higgsfield skill choose or migrate the app's architecture. In particular, `higgsfield-websites` is for an explicitly chosen Higgsfield-platform build; it is not the default path for an existing Next.js or other application.
+Do not write instructions that assume Codex, Antigravity, OpenCode, Cursor, Claude, or a specific provider's native subagent API. Inspect the current T3 runtime. A provider switch changes available mechanics, not workflow authority or phase approvals.

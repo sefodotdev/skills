@@ -12,7 +12,8 @@ Most of the skills here are ones you already know: the
 and the [t3-pstack](https://github.com/chhoumann/t3-pstack) methods — the
 T3 Code adaptation of pstack, not the original upstream. What this
 repo adds is the missing layer — three skills that make those specialists
-work *together* under one coordinator instead of competing for the wheel.
+work *together* under one coordinator instead of competing for the wheel,
+plus a verification pair that captures runtime proof.
 
 ### Credits
 
@@ -68,8 +69,8 @@ picks exactly one implementation owner — Matt's `implement` for one
 ticket, `implement-spec` for an approved graph, `diagnosing-bugs` for
 hard bugs, `tdd` for planned features — applies t3-pstack principles where
 their trigger matches, runs independent review (`code-review` +
-`interrogate`/`show-me-your-work`), and returns evidence: diff, exact
-test results, PR link. No scope expansion, no self-certified "done".
+`interrogate`/`show-me-your-work`), and returns runtime evidence as well as
+test results, diff, and PR link. No scope expansion, no self-certified "done".
 
 ### Why this shape
 
@@ -111,8 +112,8 @@ routes to the right specialists itself.
 - **engineering-orchestrator** — sole entry point: inspect, classify, route, approve-gate, delegate via T3, accept delivery
 - **engineering-planner** — resolve material uncertainty, produce approved specs and GitHub work items, no product code
 - **engineering-executor** — implement approved scope, verify, independent review, PR-ready evidence
-- **ai-preference-memory** — capture corrections into a global preferences file, propagate into `AGENTS.md`
-- **context7-mcp** — up-to-date library/framework docs via Context7
+- **setup-verification-skill** — generate a project-local skill that drives the real app and captures runtime evidence
+- **maintain-verification-skill** — keep a project's verification feature map aligned with source and live behavior
 - **find-skills** — discover and install skills from the ecosystem
 - **publish-html-plan** — publish an HTML plan/report to a hosted archive *(personal workflow — needs its own setup)*
 
@@ -123,6 +124,7 @@ The pipeline the trio routes into: align → spec → tickets → implement → 
 - **grilling** — interview the user relentlessly until the design tree is resolved
 - **grill-with-docs** — same, plus builds `GLOSSARY.md` and ADRs inline
 - **domain-modeling** — sharpen the domain model: challenge terms, stress-test edge cases, update docs
+- **codebase-design** — deep-module vocabulary and interface shape for design work
 - **to-spec** — synthesize the conversation into a spec on the issue tracker
 - **to-tickets** — break a spec into tracer-bullet tickets with blocking edges
 - **implement** — build from spec/tickets, driving `tdd`, closing with `code-review`
@@ -140,6 +142,8 @@ The pipeline the trio routes into: align → spec → tickets → implement → 
 - **research** — investigate against primary sources, capture findings as a cited doc
 - **prototype** — throwaway prototype to answer a design question
 - **handoff** — compact the conversation into a handoff doc for the next agent
+- **improve-codebase-architecture** — periodic scan for deepening opportunities, reported as an HTML report
+- **writing-for-agents** — how to write a skill, an `AGENTS.md`, or any doc an agent reads
 - **retro** — suggest environment improvements after a session
 - **teach** — teach the user a concept over multiple sessions in this workspace
 
@@ -155,7 +159,12 @@ The pipeline the trio routes into: align → spec → tickets → implement → 
 - **reflect** — mine the transcript for durable learnings, route them into skill edits
 - **unslop** — cut AI tells from writing
 - **show-me-your-work** — TSV decision trail for long-running or unattended work
+- **principle-fix-root-causes** — fix the highest-level cause that solves the symptom class
+- **principle-test-behavior-not-implementation** — assert observable behavior instead of internal structure
 - **principle-boundary-discipline** — concentrate guards at system boundaries
+- **principle-type-system-discipline** — make illegal states unrepresentable
+- **principle-sequence-verifiable-units** — order work so each unit ends in a check
+- **principle-guard-the-context-window** — keep long work bounded and preserve attention
 - **principle-prove-it-works** — verify against the real artifact, not a proxy
 - **principle-redesign-from-first-principles** — integrate new requirements structurally
 - **principle-separate-before-serializing-shared-state** — eliminate sharing before serializing

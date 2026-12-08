@@ -1,61 +1,40 @@
-# Lifecycle and workflow routing
+# Routing matrix
 
-## 1. Greenfield
+| Task | Route | Required output | Implementation gate |
+|---|---|---|---|
+| Clear XS/S | Orchestrator → executor | Minimal plan/acceptance criteria | Direct execution may proceed if low-risk and branch/workspace safe |
+| XS/S but high-risk | Orchestrator → focused investigation → executor | Blast radius, compatibility/safety checks | Required risk approvals and verification |
+| M with material uncertainty | Orchestrator → planner | Decision-complete short plan/spec | User approval when scope/behavior materially unresolved |
+| M, clear and bounded | Orchestrator → executor (planner consult optional) | Issue/acceptance criteria | No unnecessary spec/ticket graph |
+| L / multi-session | Orchestrator → planner child → spec + ticket graph → user approval → executor child | Durable spec, dependencies, approval record | **Blocked until all L gates pass** |
+| Huge/foggy destination | Planner uses Matt `wayfinder`, then `to-spec` | Wayfinder map, settled route, spec | User approval before execution tickets/implementation |
+| Production change | Appropriate route + production overlay | Blast radius, rollback, monitoring, independent review | Explicit approvals for destructive/production actions |
+| Learning request | Orchestrator → Matt `teach` | Teaching session/workspace | No implementation unless separately requested |
 
-An empty repo is a lifecycle signal, not an automatic Wayfinder trigger.
+## Planning selection
 
-### Small, clear project
-Use `grill-with-docs` if requirements need shaping, then implement or write a concise spec. No Wayfinder map is needed when the route fits in one session.
+- Existing repo with unresolved product/domain requirements: Matt `grill-with-docs`.
+- Huge/foggy destination: Matt `wayfinder`.
+- Settled decisions: Matt `to-spec`.
+- Multi-session/workstream breakdown: Matt `to-tickets`.
+- Concrete design uncertainty: Matt `prototype`.
+- External factual uncertainty: Matt `research`.
+- Module boundary: Pstack `architect`; alternatives materially differ → `arena` if compatible with live T3 capabilities.
+- Unclear impact: Pstack `blast-radius`.
 
-### Large, foggy project
-Use Matt `wayfinder` when the destination and route cannot fit in one agent session. Wayfinder creates a shared map issue and decision tickets. It resolves decisions, not build tickets. Once the route is clear, hand off to `to-spec`, then `to-tickets`, then implementation.
+## Execution selection
 
-Wayfinder's map and decision tickets use only `wayfinder:*` labels. Do not apply ordinary size/risk/type/status labels to them.
+- One approved issue: Matt `implement`.
+- Approved multi-ticket graph: Matt `implement-spec`; it owns the graph.
+- Unclear bug cause: Matt `diagnosing-bugs`.
+- Substantive work: Matt `code-review` independent review.
+- PR preparation: Matt `pr`.
 
-### Prototype/research
-Use `prototype` for a question best answered by a runnable artifact or UI/behavior demonstration. Use `research` for external facts or documentation. Use `handoff` when moving a prototype or side task to a separate context/directory.
+## Avoid
 
-## 2. Active development
-
-1. Read the issue/request and inspect the current implementation.
-2. Understand the existing behavior using Pstack `how`; use `why` when the reason behind a design matters.
-3. Check project glossary and ADRs.
-4. Classify size/risk/uncertainty.
-5. Grill only unresolved product or behavior questions.
-6. Use `blast-radius` for uncertain impacts and `architect` for meaningful module/interface boundaries.
-7. Use a short plan for S, focused spec for M when valuable, full spec/tickets for L.
-8. Implement on a task branch and verify.
-
-Do not restart or rewrite a partially implemented feature merely because a new spec is created. Determine what is already complete and what remains.
-
-## 3. Production
-
-Treat production status as a stricter policy overlay, not a size.
-
-1. Reproduce the issue or establish the requested behavior.
-2. Inspect recent changes and relevant logs/metrics when available.
-3. Run blast-radius analysis.
-4. Check backward compatibility, data safety, security, observability, and rollback.
-5. For difficult bugs, use Matt `diagnosing-bugs`: establish a tight executable reproduction before theorizing.
-6. Use a hotfix branch for urgent fixes; still create issue and PR.
-7. Require relevant automated checks and independent review.
-8. Stop before production deployment, destructive data operations, or merge to protected branch unless explicitly approved.
-
-## 4. Main Matt flow
-
-When requirements need an interview in a repo, use `grill-with-docs`. It delegates to Matt `grilling` and `domain-modeling`, and records durable domain decisions.
-
-After decisions are settled:
-- `to-spec` synthesizes; it does not interview again.
-- `to-tickets` creates tracer-bullet vertical slices and blocking edges.
-- Ask the user to approve ticket granularity and blocking relationships.
-- For one ticket at a time, use `implement` in a fresh context.
-- For the whole task graph, use `implement-spec`, which owns its integration branch, per-ticket implementer worktrees, merging, and final code review.
-
-Do not invoke `implement-spec` and a separate custom swarm to build the same graph.
-
-## 5. Codebase health
-
-Use `improve-codebase-architecture` as a periodic maintenance workflow or when a bug exposes missing seams. It identifies deepening opportunities; it is not a mandatory preflight for every change.
-
-Use `retro` after a meaningful build, especially when the workflow went sideways. Use Pstack `reflect` or `correct` only when a durable agent/process lesson exists.
+- Wayfinder for a small, clear change.
+- Formal spec/ticket graph for every XS/S task.
+- Treating a checklist as delegation.
+- Running planner/executor in parent context and claiming child-thread isolation.
+- Running Pstack `swarm` or `poteto-mode` around Matt `implement-spec`.
+- Parallel writers without isolated worktrees and explicit file ownership.

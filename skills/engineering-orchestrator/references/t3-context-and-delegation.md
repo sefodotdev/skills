@@ -1,65 +1,77 @@
-# T3 Code and context management
+# T3 context and delegation contract
 
-T3 Code is the control plane around provider harnesses. The active provider (Codex here) supplies the coding behavior; T3 supplies threads, delegation, provider/model selection, and worktree binding. Read T3's injected orchestration instructions and current capabilities at task start. Upstream docs can change; never assume a tool or argument exists merely because a prior version documented it.
+## Runtime truth first
 
-## Select the mechanism
+Before delegating, read the T3 instructions injected into the current session and inspect the actual available tool schemas/capabilities. T3 versions and provider integrations change. This package intentionally does not hardcode a tool name, argument shape, provider instance ID, model slug, effort level, or worktree path.
 
-1. No delegation for routine XS/S work.
-2. Use the provider-native subagent tool for same-provider work when it needs no separate checkout or special provider settings, if T3's live instructions say so.
-3. Use T3's `delegate_task` when a different provider/model, T3-specific options, or an isolated worktree is required and the tool is available. Query capabilities first when the live interface provides that operation. Do not invent provider/model identifiers.
-4. A separate top-level T3 thread is not a subagent. Create one only when the user requests it or durable independent work is genuinely needed.
+Determine which of the following are actually supported now:
+- T3 app-owned child threads / delegated tasks;
+- provider-native subagents for the active provider;
+- isolated worktree delegation;
+- child-thread wait/result retrieval;
+- available provider/model targets and interaction/runtime modes.
 
-Current upstream T3 Orchestrator V2 documentation describes `delegate_task` as creating a T3-owned child thread. The child receives only the supplied task and optional role instruction, not parent conversation history. It supports role, target provider/model, mode, runtime mode, interaction mode, and timeout fields in documented versions. Verify the live schema before using any of these. A wait timeout does not necessarily cancel the child; check durable task status and cancel explicitly when appropriate.
+Use the mechanism T3 explicitly recommends for the active provider and task. If multiple mechanisms exist, prefer T3-managed delegation when cross-provider routing or T3 worktree isolation is needed; use provider-native subagents only when the live instructions say they are supported and suitable.
 
-## Context and ownership
+## What counts as delegation
 
-Main thread retains user goal, constraints, product decisions, classification, accepted architecture, spec/ticket graph, integration and final acceptance. Children receive self-contained prompts and return concise evidence, not large raw transcripts.
+Delegation is valid only if the runtime confirms a distinct child context/thread or provider-native subagent and returns an identifier/result.
 
-| Role | Permission / scope |
-|---|---|
-| Investigator | Read-only; maps code, tests, dependencies and docs |
-| Architect | Read-only; compares options, does not make user product decisions |
-| Implementer | Owns one ticket and bounded files; one isolated worktree if parallel |
-| Reviewer | Independent; reads issue/spec, standards, actual diff and tests |
-| Verifier | Runs exact checks against exact commit/worktree and reports output |
+These do **not** count:
+- calling a skill in the parent conversation;
+- writing a plan or TODO list;
+- `manage_task` checklist/task operations;
+- running a shell command in the parent's terminal;
+- describing a hypothetical worker;
+- opening another terminal tab without an isolated agent context.
 
-## Parallelism
+Never claim “spawned”, “delegated”, “parallelized”, or “isolated” without runtime evidence.
 
-- Prefer parallel read-only investigation/review before parallel writes.
-- Every pair of concurrent writers must have isolated worktrees and non-overlapping file ownership.
-- Never let two agents edit the same file, shared generated artifact, lockfile, migration sequence, or branch concurrently.
-- Parent owns integration and resolves conflicts.
-- If Matt `implement-spec` is selected, it is the sole coordinator for that ticket graph. Do not add Pstack `swarm`, a custom swarm, or a second T3 graph coordinator.
+## Required L-task behavior
 
-## Self-contained handoff contract
+An L task requires a dedicated planner child thread when a supported delegation mechanism is available. Its job is planning only. If the current runtime exposes no supported way to create a child context, stop before implementation and report that limitation. Do not downgrade the task or silently substitute parent-context planning.
 
-```markdown
-# Task
-One clear objective.
+For M tasks, delegation is selected by expected value: independent read-only research, review, or a bounded task with clear ownership. Do not create empty/no-op children to satisfy ceremony.
 
-# User goal
-The outcome the user asked for.
+## Child context is isolated context
 
-# Context
-Only relevant domain/repository context.
+Assume a child receives only its explicit task prompt and optional role/runtime configuration, not the parent's conversation history. Include all necessary facts, decisions, repository paths, issue/spec links, constraints, acceptance criteria, verification commands, expected output, and prohibited actions.
 
-# Source of truth
-Issue/spec/ADR/glossary and exact relevant paths.
+A child handoff contract must contain:
+1. Goal and why it matters.
+2. Repository/worktree and branch context, confirmed by runtime.
+3. Source of truth (spec, issue IDs, ADRs, files).
+4. Scope and explicit non-scope.
+5. Ownership boundaries and files it may change.
+6. Constraints and approval boundaries.
+7. Acceptance criteria.
+8. Verification commands and expected evidence.
+9. Required output/report format.
+10. Whether it may commit or create/update tracker artifacts.
 
-# Scope and ownership
-What this child may inspect/change; list owned files/modules.
+## Worktree and writer isolation
 
-# Constraints
-Compatibility, style, security, data, architecture and non-goals.
+- Parallel code writers must have isolated worktrees/branches confirmed by T3.
+- Give each writer non-overlapping file/component ownership.
+- Do not let multiple writers modify shared tokens, routing, schema, package manifests, or common components concurrently without an explicit integration owner and sequencing plan.
+- If T3's child mechanism automatically binds a worktree, use that; do not create a second shell worktree.
+- If no isolated worktree is available, parallelize read-only audits/reviews only; serialize writes.
+- Parent/orchestrator owns integration and final acceptance.
 
-# Acceptance criteria
-Observable conditions.
+## Results and failure handling
 
-# Verification
-Exact commands/checks and expected evidence.
+For each child, capture the returned ID, provider/model if reported, worktree if reported, status, output artifact, changed files, commands run, and unresolved issues. Inspect child results and diffs; do not trust summaries alone.
 
-# Report
-PASS / ISSUES / BLOCKED; findings with evidence; files changed; checks actually run; decisions; risks/questions; branch/worktree/commit reference.
-```
+If delegation fails, distinguish unsupported capability, quota, provider error, invalid arguments, permission issue, and child failure. Do not silently switch to parent execution for an L task. Safe read-only work may continue if useful, but implementation remains blocked until the planning gate is satisfied through an approved supported process.
 
-Do not send secrets, unnecessary user data, or the entire parent transcript. Give the minimum context required to do the task correctly.
+## Provider handoff
+
+Before changing provider or context, update the durable workflow state with:
+- current phase and completed gates;
+- child/thread IDs and statuses;
+- spec path and issue IDs;
+- approval evidence;
+- branch/worktree and current diff summary;
+- exact next permitted action.
+
+On resume, re-check runtime state, repository state and tracker state. Never assume a child is still running or that an earlier non-idempotent action failed. A user saying “continue” resumes the recorded phase; it does not approve a missing gate.

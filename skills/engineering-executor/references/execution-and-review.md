@@ -2,29 +2,24 @@
 
 ## One issue vs graph
 
-### Matt `implement`
-Use for one approved ticket. It owns the single-ticket procedure: fetch ticket, implement with TDD where appropriate, run focused/full checks, call `code-review`, commit. Executor still validates the resulting diff and reports evidence to orchestrator.
-
-### Matt `implement-spec`
-Use for an approved ticket graph. It owns the integration branch, fresh context per ticket, per-ticket worktrees, merge integration tip, merger integration, newly unblocked frontier, final Matt `code-review`, fix rounds and worktree cleanup. Do not add another swarm/graph coordinator. If the skill's assumptions conflict with live T3 worktree/delegation mechanics, stop and adapt only through explicit compatible steps; do not pretend unsupported mechanics succeeded.
+- Matt `implement`: one approved ticket; one bounded change, TDD where appropriate, checks, `code-review`, commit.
+- Matt `implement-spec`: approved ticket graph; owns integration branch, fresh context per ticket, worktrees, merge/frontier progression, final review and cleanup. Do not add a second swarm/graph coordinator.
 
 ## TDD
 
-Matt TDD is canonical for planned feature work. Pstack TDD adds a restraint check: only force TDD when a cheap, reliable behavior-level test seam exists. For bug fixes, prefer a regression test that fails before and passes after. If test setup is disproportionate, use another meaningful verification and state the limitation. Avoid duplicate-name ambiguity by verifying which `tdd` skill Codex resolves; use explicit path when needed.
+Matt TDD is canonical for planned features. Pstack TDD adds restraint: do not force brittle/expensive tests when no reliable behavior-level seam exists. Bugs should have a regression test when a cheap reliable reproduction exists. If setup cost is disproportionate, use another meaningful proof and explain why.
 
 ## Review and proof
 
-- Matt `code-review`: default independent review against repository standards and spec.
-- Pstack `interrogate`: challenge high-consequence design/implementation assumptions; not every small change.
-- Pstack `show-me-your-work`: concrete evidence against actual code/runtime for risky claims; not a generic style review.
-- Pstack `prove-it-works`: verify the real artifact, not a proxy such as compilation alone.
+- Matt `code-review`: default independent review against standards and spec.
+- Pstack `interrogate`: high-consequence challenge, not routine review.
+- Pstack `show-me-your-work` / `principle-prove-it-works`: concrete evidence against actual code/runtime, not compilation alone.
+- Classify findings as proven, likely, speculative. Fix proven defects and material likely risks; explain rejected speculative findings. Rerun affected checks.
 
-Classify findings as proven, likely, or speculative. Fix proven defects and material likely risks; explain rejected speculative findings. Re-run checks after fixes.
+## UI/UX evidence
+
+For broad UI work, include a route/viewport coverage matrix. Capture baseline before changes and after implementation where feasible. Include desktop, tablet and mobile; key authenticated and unauthenticated journeys; loading/empty/error states where relevant. Verify keyboard/focus, contrast, responsive overflow, reduced motion and actual interaction behavior. Store screenshots in a reviewable location and link them in the PR. Do not commit huge binary screenshot sets without considering repo conventions and size; use PR attachments/artifacts if supported.
 
 ## Post-work learning
 
-- Matt `retro`: meaningful build, failed workflow, or environment change.
-- Pstack `reflect`: extract durable learnings and propose edits.
-- Pstack `correct`: encode repeated mistakes structurally (tests/types/lint/architecture) rather than adding prose.
-
-Do not run all three reflexively. Do not edit original Matt/Pstack skills during normal execution; propose changes to the user or custom integration layer instead.
+Matt `retro` for meaningful build/workflow failures; Pstack `reflect`/`correct` for durable/repeated lessons. Do not run all reflexively. Do not edit upstream specialist skills during normal execution.

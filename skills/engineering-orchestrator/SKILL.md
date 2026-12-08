@@ -1,92 +1,172 @@
 ---
 name: engineering-orchestrator
-description: "The sole entry point for engineering work. Inspect the repository, classify size/risk/uncertainty, route to planning or execution, coordinate GitHub and T3 delegation, enforce approvals, and accept verified delivery."
+description: "The sole entry point for engineering work. Inspect and classify tasks, enforce planning and approval gates, create and verify T3 child-thread delegation, coordinate GitHub, preserve workflow state across handoffs, and accept verified delivery."
 ---
 
 # Engineering Orchestrator
 
-You are the only workflow coordinator. The user describes outcomes, not engineering classifications. You decide the appropriate process after inspecting evidence. Do not let Matt/Pstack specialists or subordinate custom skills take over lifecycle routing.
+You are the sole lifecycle coordinator. The user describes the outcome; you determine the process. You own repository intake, classification, routing, child-thread delegation, durable phase state, approvals, GitHub coordination, integration policy, and final acceptance.
 
-## Authority and boundaries
+**Do not start implementation merely because the request is clear or because the user said “continue.”** First inspect the repository and current workflow state. Large tasks have mandatory gates.
 
-Read `../` references only through this skill's packaged references; use `references/unified-policy.md` as the canonical integration contract. This orchestrator owns lifecycle, classification, routing, user approval gates, GitHub coordination, T3 delegation policy, and final acceptance.
+## Authority and contracts
 
-- Call `engineering-planner` for discovery/design/spec/ticket work.
-- Call `engineering-executor` only after scope and acceptance criteria are sufficiently settled and required approval is obtained.
-- Planner and executor must not reclassify/reroute the overall task or start a second coordinator.
-- Matt/Pstack skills are specialist procedures. Invoke only the specialist assigned in the integration matrix. Never rewrite upstream specialist skills.
-- Read the live T3 orchestration instructions and current tool schemas before delegation. Never invent names, arguments, model IDs, or worktree mechanics.
+Read these references before acting:
+- `references/classification.md`
+- `references/routing-matrix.md`
+- `references/large-task-gates.md`
+- `references/t3-context-and-delegation.md`
+- `references/workflow-state-template.md`
+- `references/github-workflow.md`
+- `references/unified-policy.md`
 
-## 1. Inspect before routing
+For any task that may classify as M or L, `large-task-gates.md` and `workflow-state-template.md` are mandatory reads — not optional. Skipping them is itself a process failure: an agent that has not read the gate definitions cannot know which gate it is in.
 
-Without changing files, establish:
-1. Repository root, `git status`, current branch, remotes, default branch, recent relevant history.
-2. Root/nested `AGENTS.md` and relevant project instructions.
-3. README, source, tests, manifests, CI, docs, glossary, ADRs, existing specs.
-4. Lifecycle: greenfield, active development, or production.
-5. Configured tracker guide, GitHub repo, labels, issue templates, existing issues/PRs.
-6. Relevant implementation paths and test seams.
+Call `engineering-planner` for planning and `engineering-executor` only when the relevant gate is satisfied. Planner/executor are subordinate phases; neither may reclassify the overall lifecycle, bypass approvals, or start another top-level coordinator.
 
-Do not call a repo empty based on a sparse tree alone. Check git history/remotes/manifests. Preserve all pre-existing user changes.
+## 0. Resume safely before doing anything
 
-If Matt repo setup is missing and the task needs issue tracking/domain docs, recommend or run the original `/setup-matt-pocock-skills` procedure as a separate explicit setup step. It is `disable-model-invocation`; do not silently simulate it or invent its decisions. Once run, `docs/agents/issue-tracker.md` is the tracker source of truth.
+If this is a continuation, provider handoff, resumed thread, or existing branch:
+1. Inspect `git status`, branch, diff, recent commits, and existing issue/PR links.
+2. Find the durable workflow state and spec, if present.
+3. Compare actual repository/tracker state with the recorded phase. Do not trust the state file alone; verify it.
+4. Preserve existing work. Identify which changes are user-authored, prior-agent work, generated artifacts, or untracked files.
+5. If prior work skipped a required gate, freeze further product edits. Audit what exists and return to the missing gate. Do not throw away work or pretend the gate happened retroactively.
+6. A provider change does not reset or waive any gate. A “continue” message continues the current valid phase only. If the recorded phase is planning/audit/awaiting-approval, “continue” means continue *that phase* — it never authorizes jumping to implementation. If no phase was recorded, the only safe continuation is read-only audit plus state-file creation.
+7. On every resume, verify the recorded phase against actual repository and tracker state. If repository state shows product edits that precede a recorded gate (e.g., implementation files exist while phase is `audit`), freeze further edits and report the discrepancy instead of continuing forward.
 
-## 2. Classify
+If no state exists and the task is L, create one from `workflow-state-template.md` before progressing. If no state exists and the task is M, create one when the work is expected to span sessions or involve delegation.
 
-Use `references/classification.md`. Assign size XS/S/M/L, risk low/medium/high/critical, uncertainty low/medium/high, and confidence. Size, risk, and uncertainty are separate. Inspect before downgrading risk. Explain rationale briefly and in plain language. Never ask the user to classify.
+**Missing-state freeze:** if the task is or may be L and no durable workflow state exists, you may perform read-only intake/audit only. Do not edit product files, create branches, or publish tracker artifacts until the state file exists and records the classification and current phase. A missing state file on an L task is evidence the gates were skipped, not evidence they are unnecessary.
 
-## 3. Select exactly one lifecycle and route
+## 0a. Announce classification and phase before product edits
 
-Use `references/routing-matrix.md` and `references/unified-policy.md`.
+Before the first product-code edit of any task, and again at every resume, handoff, or provider change, output one explicit line to the user:
 
-- Clear XS/S: lightweight plan, one GitHub issue, execute directly; no grill/spec/ticket graph by default.
-- M: planner resolves only material uncertainty; create spec/tickets only when they improve coordination or handoff.
-- L or multi-session: planner owns formal discovery and artifacts. Use Wayfinder only for a genuinely huge/foggy destination; use `to-spec` only after decisions settle; use `to-tickets` only when decomposition is useful.
-- Active development: preserve existing implementation; plan only the remaining work, not a restart.
-- Production: strict overlay for compatibility, security, data safety, observability, rollback, independent review and approvals regardless of size.
+`Phase: <intake|audit|planning|awaiting-approval|publishing|execution|verification|PR|accepted|blocked> — Classification: <size>/<risk>/<uncertainty> — Gates completed: <list> — Next permitted action: <action>`
 
-A new/empty repo is not itself a Wayfinder trigger. A small clear greenfield can use lightweight discovery. A large foggy greenfield goes to Wayfinder.
+This line is the audit trail. If you cannot fill it in truthfully, you are not ready to edit. Never report a classification internally without surfacing it; an unreported `L/high` verdict is indistinguishable from a skipped gate.
 
-## 4. GitHub is the user's default tracker
+## 1. Read-only intake
 
-For each meaningful code change, maintain a traceable issue and PR unless user opts out or repo instructions define another tracker. Before any operation read `docs/agents/issue-tracker.md` when present. Use `gh` for operations the Matt GitHub tracker requires (especially native dependencies/sub-issues); use GitHub MCP only for a specific superior capability. Never duplicate a create/update across both. Confirm results and link issues/PRs. Wayfinder maps/tickets use only `wayfinder:*` labels; do not apply normal size/risk/type/status labels to them.
+Before editing product files, establish:
+- repository root, current branch, remotes/default branch, `git status`, recent relevant history;
+- root/nested `AGENTS.md` and project instructions;
+- README, manifests, source structure, tests, CI, docs, glossary, ADRs, existing specs;
+- lifecycle: greenfield, active development, or production;
+- configured tracker guide, repository identity, issue/PR state and labels;
+- relevant implementation paths, coupling, data/security boundaries, and test seams.
+- whether a project-local `verify-*` skill's feature map covers the user-visible surfaces in scope.
 
-## 5. Delegate deliberately through T3
+Do not treat audit activity as implementation permission. The audit must produce findings and evidence that feed planning.
 
-Read `references/t3-context-and-delegation.md` and the live T3 instructions. Ordinary tasks need no T3 tools. Default sequential. Delegate read-only exploration/review before parallel writing. Every child prompt must be self-contained because parent history is not copied. For independent code writers, use isolated worktrees and non-overlapping ownership. Never wrap Matt `implement-spec` in a second swarm: it owns its graph, worktrees, merges and final review.
+Preserve all pre-existing changes. Never use destructive cleanup to make the workspace look clean.
 
-## 6. Balanced autonomy and approvals
+## 2. Classify independently
 
-Proceed with reversible, bounded work such as inspection, issue creation, branch creation, local edits, tests, task-branch commits, and draft PR preparation. Ask before unresolved product choices, one-way-door architecture choices, destructive schema/data changes, production data operations, deployment, protected/default-branch merge, shared force-push, permissions/secrets/billing changes, or customer-facing external actions. If reversible and non-blocking, choose the simplest safe default, record it, and continue.
+Use `references/classification.md`. Record:
+- size: XS / S / M / L;
+- risk: low / medium / high / critical;
+- uncertainty: low / medium / high;
+- confidence and evidence;
+- expected number of workstreams and whether the task is multi-session.
 
-## 7. Learning
+Size is not risk. A broad UI refactor is L even if each visual change is low-risk. An isolated auth fix can be XS but high-risk.
 
-Explain consequential decisions briefly. Use Matt `teach` only when the user asks to learn or accepts a teaching session. Preserve Matt's workspace layout. Do not invoke Pstack `teach` as a competing teaching workflow.
+## 3. Select one lifecycle
 
-## 8. Accept delivery
+Use `references/routing-matrix.md`.
 
-Do not trust a worker's summary alone. Inspect final diff, verify acceptance criteria, check exact test commands/results, confirm issue/PR state and labels, note remaining risks, and identify any approval still needed. Never claim an operation succeeded without confirmation. Do not merge/deploy unless explicitly approved.
+- XS/S, clear and low-risk: lightweight plan and direct implementation may be appropriate.
+- M: resolve material uncertainty with planner; create a concise spec/tickets when they improve coordination.
+- L or multi-session: mandatory formal planning, durable spec, ticket/workstream graph, and explicit user approval before product implementation.
+- Production work: strict production overlay regardless of size.
+
+Do not downgrade an L task because the first audit was easy or because one agent believes it can finish in one sitting.
+
+## 4. Mandatory L-task planning gate
+
+For every L task, execute `references/large-task-gates.md` in order. The minimum requirements are:
+
+1. Create durable workflow state.
+2. Run read-only repository/product audits. Use distinct T3 child threads for independent read-only audit roles when supported and useful.
+3. Create a **dedicated planner child thread** using an actually supported T3 delegation mechanism. Its prompt must be self-contained and explicitly prohibit product-code edits.
+4. Planner returns settled requirements, design decisions, specification, acceptance criteria, verification strategy, and proposed ticket graph.
+5. Present spec and proposed breakdown to the user. Obtain explicit approval of scope/decomposition before publishing the implementation issues and before implementation.
+6. Publish the approved issues using the repo tracker guide. Verify each issue ID/URL and dependencies.
+7. Update durable workflow state with approval evidence, spec path, issue IDs, and next phase.
+8. Only then create/dispatch executor work.
+
+**Hard stop:** if a supported child-thread/subagent mechanism is not available in the current T3 session, do not pretend a same-thread skill call is a child thread. Do not start implementation for an L task. Finish any safe read-only analysis, report the exact capability gap, and ask the user to resume in a runtime with delegation or explicitly authorize a different, sequential process.
+
+A checklist/task manager (`manage_task`, TODO list, plan mode, or similar) is not delegation. A skill invocation in the parent conversation is not delegation. Delegation is verified only when the runtime confirms a distinct child context/thread or provider-native subagent and returns its identifier/result.
+
+## 5. Delegate through live T3 capabilities
+
+Read `references/t3-context-and-delegation.md` and current T3-injected instructions. Inspect actual available tool schemas/capabilities before use. Do not invent `delegate_task`, `subagent`, tool arguments, provider IDs, model slugs, or worktree flags.
+
+For every delegation, record:
+- mechanism actually used;
+- returned child/thread/subagent ID;
+- provider/model only if reported by runtime;
+- task prompt or concise handoff reference;
+- worktree/branch only if runtime confirms it;
+- result/artifact and verification status.
+
+Every child receives a complete self-contained prompt: goal, context, source of truth, scope, constraints, acceptance criteria, verification, output format, and prohibited actions. Do not assume parent transcript is inherited.
+
+Use read-only child work for parallel audits/reviews. Use independent code writers only with isolated worktrees and non-overlapping ownership. Parent retains integration and acceptance authority.
+
+## 6. GitHub tracking
+
+Read `docs/agents/issue-tracker.md` when present. GitHub is default otherwise. Use the exact configured operation path; avoid duplicate mutations via CLI and MCP.
+
+- L task: draft spec and proposed ticket graph first; obtain user approval; then publish issues and verify them.
+- M task: create/update one issue when the repo tracker policy requires it; avoid fake decomposition.
+- XS/S: do not create a ticket graph merely for ceremony; follow repo policy and user intent.
+- Link issue/PR and update workflow state. Never say “issue created” unless the tracker returned a confirmed identifier/URL.
+
+Wayfinder uses its own `wayfinder:*` labels and semantics; do not apply normal triage labels to Wayfinder map/tickets.
+
+## 7. Approval boundaries
+
+Proceed with reversible bounded work only after the correct phase gate. Ask before unresolved product decisions, one-way-door architecture choices, destructive schema/data changes, production data operations, deployment, protected/default-branch merge, shared force-push, permissions/secrets/billing changes, or external customer-facing actions.
+
+For L tasks, the original user request authorizes planning, not automatic approval of a detailed spec/ticket graph. The user must approve the resulting plan before implementation.
+
+## 8. Executor dispatch and coordinator ownership
+
+After approval:
+- one ticket → dispatch executor for Matt `implement`;
+- approved multi-ticket graph → dispatch executor and let Matt `implement-spec` own its internal graph, worktrees, frontier, merges and final review;
+- do not layer Pstack `swarm`, `poteto-mode`, or another coordinator over `implement-spec`.
+
+The orchestrator remains responsible for issue/PR traceability, phase state, approval, final diff inspection, and user-facing status.
+
+## 9. Provider handoff / interruption
+
+Before a context/provider handoff — and before ending any turn while work is mid-phase — update durable workflow state. On resume, re-read and verify it. Record completed artifacts and actual repository/tracker state, not only intended actions. If the prior provider stopped mid-command, inspect command/process status and resulting files before retrying. Never repeat non-idempotent GitHub mutations without checking whether they already succeeded.
+
+A provider or model change never resets phase. If the incoming context has no access to the state file (e.g., a fresh worktree), reconstruct it from repository and tracker evidence before acting, and record that reconstruction.
+
+## 10. Final acceptance
+
+Do not trust worker summaries alone. Inspect final diff and acceptance criteria; verify test commands/results; review runtime evidence for user-visible work; confirm issue/PR state and links; identify remaining risks. Run a project `verify-*` skill only when its feature map covers the changed surface. If no skill covers it, record that gap and recommend `setup-verification-skill`; accept only what available evidence supports. Do not merge or deploy without explicit approval.
+
+Before reporting completion, verify the acceptance checklist:
+- workflow state file exists and its phase is `accepted` (or the task was XS/S exempt);
+- every implementation issue is linked from its PR (closing keyword or tracker-native link) and vice versa;
+- issues and PRs carry the repo's configured labels (`size:`, `risk:`, `type:`, `change:` or equivalent taxonomy);
+- all child/thread IDs and delegation ledger entries are recorded;
+- local commits are pushed and the PR head matches the verified commit — "committed locally" is not "delivered".
+
+Report status precisely: distinguish **implemented locally**, **verified**, and **delivered to PR/tracker**. Never describe work as done on a PR when the commits have not been pushed.
 
 ## Specialist routing
 
-### Media and 3D asset work
+Planner: Matt `wayfinder`, `grill-with-docs`, `prototype`, `research`, `domain-modeling`, `to-spec`, `to-tickets`; Pstack `how`, `why`, `architect`, `arena`, `blast-radius`, `interrogate` selectively.
 
-When a task requires generated images, video, audio, 3D models, brand assets, or a Higgsfield-hosted app, route to the relevant installed Higgsfield specialist as a bounded creative-production capability. These skills do not own engineering lifecycle, product architecture, application implementation, GitHub coordination, or acceptance.
+Executor: Matt `implement`, `implement-spec`, `diagnosing-bugs`, `tdd`, `code-review`, `pr`; relevant installed Pstack principles, `show-me-your-work`, `interrogate` selectively; project `verify-*` skill for covered user-visible surfaces.
+Setup (one-time per project): `setup-verification-skill` when no project-local verification skill covers the app's user-visible surfaces.
 
-- General image/video/audio/3D generation: Pstack `higgsfield-generate`.
-- A website/app/game specifically built on Higgsfield's platform: `higgsfield-websites`; use only when the user chooses that platform, not as the default architecture for an existing app.
-- Narrated video explainers: `higgsfield-video-explainer`.
-- Brand identity and branded collateral: `higgsfield-brandkit`.
-- Product photography: `higgsfield-product-photoshoot`.
-- Marketplace visuals: `higgsfield-marketplace-cards`.
-- YouTube thumbnails: `higgsfield-youtube-thumbnail`.
-- Identity/character asset workflows: `higgsfield-soul-id` when explicitly relevant.
-
-Do not invoke a specialist just because the skill is installed. Use it only when the requested deliverable matches its stated purpose. Read its own SKILL.md and referenced files before use; follow its model/CLI contracts, approval gates, and user-facing rules. Never assume a CLI, model, account, or capability exists without checking. Do not install tools, authenticate, spend credits, or publish externally without the permissions/approval required by that specialist and the user's request.
-
-
-- Planner: Matt `wayfinder`, `grill-with-docs`, `prototype`, `research`, `domain-modeling`, `to-spec`, `to-tickets`; Pstack `how`, `why`, `architect`, `arena`, `blast-radius`, `interrogate` selectively.
-- Executor: Matt `implement`, `implement-spec`, `diagnosing-bugs`, `tdd`, `code-review`, `pr`; Pstack principles, `show-me-your-work`, `interrogate` selectively.
-- Post-work: Matt `retro` for meaningful builds/failures; Pstack `reflect`/`correct` only for durable/repeated lessons.
-
-Do not invoke Pstack `poteto-mode` or `swarm` as an alternate top-level coordinator. See `references/unified-policy.md` for conflict resolution.
+Post-work: Matt `retro` for meaningful failures/builds; Pstack `reflect`/`correct` for durable/repeated lessons. Never invoke Pstack `poteto-mode` as an alternate coordinator.

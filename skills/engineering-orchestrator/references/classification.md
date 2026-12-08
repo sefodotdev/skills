@@ -1,61 +1,56 @@
 # Task classification
 
-Classify **size**, **risk**, and **uncertainty** independently. Do not ask the user to choose a size.
+Classify **size**, **risk**, and **uncertainty** independently. Record confidence and evidence. The agent classifies; do not ask the user to classify.
 
 ## Size
 
 | Size | Definition | Typical evidence |
 |---|---|---|
-| XS | Trivial, localized, obvious change | Copy typo, isolated style correction, one-line config adjustment with known effects |
-| S | One bounded behavior or component | A focused UI state, validation rule, localized bug fix, small endpoint |
-| M | Several connected components or a meaningful integration | Feature spanning UI/API/data, new integration, cross-module behavior |
-| L | Substantial feature, migration, architecture change, or multi-session effort | New domain, auth/billing subsystem, multi-tenant model, broad migration, large product capability |
+| XS | Trivial, localized, obvious change | Copy typo, isolated style correction |
+| S | One bounded behavior/component | Focused UI state, validation rule, localized bug |
+| M | Several connected components or meaningful integration | Feature spanning UI/API/data, new integration, cross-module behavior |
+| L | Substantial feature, migration, architecture change, broad refactor, or multi-session effort | Entire app UI/UX, auth subsystem, broad data migration, multi-workstream capability |
 
-Size is about scope and coordination, not lines of code or files touched.
+Size is scope/coordination, not lines or number of files. “Entire”, “all pages”, “end-to-end”, “platform-wide”, “migration”, “rewrite”, and multiple user journeys are strong L signals.
 
 ## Risk
 
 | Risk | Definition | Examples |
 |---|---|---|
-| Low | Failure is local, reversible, and easy to detect | Cosmetic UI, isolated copy |
-| Medium | Failure affects a user workflow or several modules, but recovery is straightforward | Form behavior, API contract, non-critical integration |
-| High | Failure can affect security, money, data integrity, compatibility, or important production workflows | Authorization, payments, schema changes, data migrations, shared API contracts |
-| Critical | Failure can cause severe data loss, broad outage, privilege escalation, or irreversible customer impact | Destructive production migration, secret exposure, access-control bypass |
-
-A small code change can be high or critical risk. A large visual change can be low risk.
+| Low | Local, reversible, easy to detect | Cosmetic copy/style |
+| Medium | Affects user workflow or several modules; recovery straightforward | Form behavior, non-critical integration |
+| High | Security, money, data integrity, compatibility, or important production workflows | Authorization, payments, schema changes, shared API contracts |
+| Critical | Severe data loss, broad outage, privilege escalation, irreversible customer impact | Destructive production migration, secret exposure |
 
 ## Uncertainty
 
-- **Low:** expected behavior and implementation path are clear.
-- **Medium:** some behavior, dependency, or design choices need investigation.
-- **High:** destination, domain, architecture, constraints, or success criteria are unclear.
+- Low: behavior and path clear.
+- Medium: some dependencies, behavior, or design choices need investigation.
+- High: destination, architecture, domain, constraints, or success criteria unclear.
 
-## Evidence dimensions
+## Evidence to inspect
 
-Inspect these before classification:
-
-1. User-visible behavior and number of independent behaviors.
-2. Modules, packages, services, and system boundaries involved.
-3. Existing coupling and dependency graph.
-4. New abstractions, interfaces, or domain concepts.
-5. Data shape, persistence, migrations, and compatibility.
-6. Authentication, authorization, secrets, privacy, and trust boundaries.
-7. Production exposure and rollback options.
-8. Testability and quality of existing verification.
-9. Number of independent workstreams and context sessions required.
-10. Unknowns that could change the solution.
+1. User-visible behavior and number of journeys.
+2. Modules/services/system boundaries and coupling.
+3. New abstractions, contracts and domain concepts.
+4. Data shape, persistence, migrations and compatibility.
+5. Auth/security/privacy/trust boundaries.
+6. Production exposure, blast radius and rollback.
+7. Testability and verification quality.
+8. Independent workstreams and sessions.
+9. Unknowns that could change the solution.
 
 ## Routing heuristics
 
 - XS/S + low risk + low uncertainty: direct implementation.
-- XS/S + high risk: small scope, but focused investigation and rigorous verification.
-- M: investigate first; grill unresolved behavior; create a short plan/spec when it helps.
-- L: formal planning, spec, tickets, dependency graph, and explicit review.
-- High uncertainty can promote a task to M/L planning even if the code change eventually proves small.
-- Unknown blast radius is not evidence of low risk. Investigate before deciding.
-- A hard bug with an unclear cause should route through Matt `diagnosing-bugs`, regardless of size.
-- A large refactor should be considered for expand-contract sequencing, not forced into vertical slices that cannot remain green.
+- XS/S + high risk: narrow investigation, strong verification and approval overlay.
+- M: investigate; planner resolves material unknowns; create concise spec/tickets when valuable.
+- L: mandatory formal planning, dedicated planner child context when supported, durable spec, proposed ticket graph, explicit approval before implementation.
+- High uncertainty can promote a task to M/L planning.
+- Unknown blast radius is not evidence of low risk.
+- Hard bug with unclear cause: Matt `diagnosing-bugs` under executor after triage.
+- Broad refactor: plan sequencing and keep intermediate states verifiable; do not force slices that cannot remain green.
 
 ## Reclassification
 
-Classification is provisional. Reassess when investigation reveals new dependencies, data impact, security implications, or hidden scope. If size changes, update the GitHub issue labels and explain why.
+Reclassify only when new evidence materially changes scope/risk/uncertainty. Record why in workflow state. A task cannot be downgraded merely because implementation seems easy after audit. L remains L if the broad acceptance surface and coordination burden remain broad.
