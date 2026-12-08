@@ -110,7 +110,7 @@ routes to the right specialists itself.
 ### T3 Code orchestration (this repo's core)
 
 - **engineering-orchestrator** — sole entry point: inspect, classify, route, approve-gate, delegate via T3, accept delivery
-- **engineering-planner** — resolve material uncertainty, produce approved specs and GitHub work items, no product code
+- **engineering-planner** — resolve material uncertainty, produce proposed specs and proposed issue graphs, no product code
 - **engineering-executor** — implement approved scope, verify, independent review, PR-ready evidence
 - **setup-verification-skill** — generate a project-local skill that drives the real app and captures runtime evidence
 - **maintain-verification-skill** — keep a project's verification feature map aligned with source and live behavior

@@ -31,6 +31,7 @@
 | Proof | Pstack `show-me-your-work` / `principle-prove-it-works` | Executor | Concrete artifact/runtime evidence |
 | User-visible runtime check | Project `verify-*` skill | Executor | Run only when its feature map covers the changed surface; cite captured evidence |
 | Verification setup | `setup-verification-skill` | Orchestrator | One-time project setup when no project-local verification skill covers the user-facing app |
+| Verification upkeep | `maintain-verification-skill` | Orchestrator | On request or when the app has changed since the last coverage pass; edits limited to the verify skill directory |
 | PR | Matt `pr` | Executor | Does not merge |
 | Teaching | Matt `teach` | Orchestrator routes | Canonical; preserve workspace |
 | Retro | Matt `retro`; Pstack `reflect`/`correct` | Orchestrator | Durable/repeated lessons only |

@@ -8,7 +8,7 @@ Classify **size**, **risk**, and **uncertainty** independently. Record confidenc
 |---|---|---|
 | XS | Trivial, localized, obvious change | Copy typo, isolated style correction |
 | S | One bounded behavior/component | Focused UI state, validation rule, localized bug |
-| M | Several connected components or meaningful integration | Feature spanning UI/API/data, new integration, cross-module behavior |
+| M | Several connected components within one user journey or meaningful integration | One flow spanning UI, API, and data; a new integration; cross-module behavior within one journey |
 | L | Substantial feature, migration, architecture change, broad refactor, or multi-session effort | Entire app UI/UX, auth subsystem, broad data migration, multi-workstream capability |
 
 Size is scope/coordination, not lines or number of files. “Entire”, “all pages”, “end-to-end”, “platform-wide”, “migration”, “rewrite”, and multiple user journeys are strong L signals.
