@@ -4,7 +4,7 @@ This reference is normative. It overrides any softer wording elsewhere in the pa
 
 ## Entry criteria
 
-Treat the task as L when it spans multiple product areas or user journeys, changes architecture or shared contracts, requires a migration, spans multiple independent workstreams, or likely requires multiple sessions. One user journey crossing UI, API, and data layers is M, not L. Examples of L work include “refactor the entire app UI/UX”, “modernize all dashboards”, “rewrite auth”, or “migrate the database”. Do not classify solely by file count or estimated coding time.
+Treat the task as L when it spans multiple product areas or user journeys, changes architecture or shared contracts, requires a migration, spans multiple independent workstreams, or likely requires multiple sessions. One user journey crossing UI, API, and data layers is M only when no other L criterion applies. Examples of L work include “refactor the entire app UI/UX”, “modernize all dashboards”, “rewrite auth”, or “migrate the database”. Do not classify solely by file count or estimated coding time.
 
 ## Gate 0 — Freeze and establish state
 

@@ -168,6 +168,6 @@ Report status precisely: distinguish **implemented locally**, **verified**, and 
 Planner: Matt `wayfinder`, `grill-with-docs`, `prototype`, `research`, `domain-modeling`, `to-spec`, `to-tickets`; Pstack `how`, `why`, `architect`, `arena`, `blast-radius`, `interrogate` selectively.
 
 Executor: Matt `implement`, `implement-spec`, `diagnosing-bugs`, `tdd`, `code-review`, `pr`; relevant installed Pstack principles, `show-me-your-work`, `interrogate` selectively; project `verify-*` skill for covered user-visible surfaces.
-Setup (one-time per project): `setup-verification-skill` when no project-local verification skill covers the app's user-visible surfaces. Use `maintain-verification-skill` on request. Run it automatically only when the app has changed since the last coverage pass and the project-documented maintenance cadence is due; if no cadence is documented, run it only on request.
+Setup (one-time per project): `setup-verification-skill` when no project-local verification skill covers the app's user-visible surfaces. Use `maintain-verification-skill` on request. Run it automatically when app source files referenced by the feature map changed after the latest commit that changed the project's verify skill directory. Compare the changed paths with the map's source paths; if there is no committed verify-directory baseline or no source path list, run it only on request.
 
 Post-work: Matt `retro` for meaningful failures/builds; Pstack `reflect`/`correct` for durable/repeated lessons. Never invoke Pstack `poteto-mode` as an alternate coordinator.
