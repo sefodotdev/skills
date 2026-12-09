@@ -1,0 +1,5 @@
+interface:
+  display_name: "Engineering Orchestrator"
+  short_description: "Plan and coordinate engineering work through PR acceptance"
+policy:
+  allow_implicit_invocation: false

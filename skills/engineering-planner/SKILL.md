@@ -33,7 +33,13 @@ Use the lightest adequate procedure:
 - External factual uncertainty: Matt `research`.
 - Domain vocabulary: Matt `domain-modeling`.
 
-Ask one useful question at a time and stop once decisions needed for the next phase are settled. Never answer user-owned product questions on their behalf.
+### Human decisions: whole rounds and T3 handoff
+
+Facts are the planner's work; product decisions are the user's. Inspect the repository and resolve factual prerequisites before asking. For `grill-with-docs`, use the grilling skill's design-tree rounds. For Wayfinder, interview for the destination first, then ask breadth-first about every decision on the current answerable frontier. In either route, ask the **whole frontier in one round**: number the questions, give a recommendation for each, and defer questions that depend on an unanswered decision to a later round. Never serialize one round into one-question turns.
+
+When planning in a T3 child, use the live T3 user-question mechanism if the child exposes one. Submit the complete round as one pending user question and pause the planning task. The orchestrator waits for that request, makes the round visible to the user, and relays the numbered answers to the same child request/thread; the child resumes from its existing context. If the runtime cannot carry a pending question, return a structured `awaiting-user` handoff containing the full round, settled facts/decisions, and the exact next action. The orchestrator presents it and pauses, then sends the user's answers back to this planner before planning continues.
+
+Do not infer an answer from silence, fill user-owned choices with recommendations, or mark a spec decision-complete while required user decisions remain open. A recommendation becomes a decision only when the user accepts it. Continue in rounds until decisions needed for the next planning phase are settled; keep later dependent questions for the round they become answerable.
 
 ## 3. Design selectively
 

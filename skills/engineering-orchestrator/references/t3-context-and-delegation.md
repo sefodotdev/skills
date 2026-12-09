@@ -64,6 +64,12 @@ For each child, capture the returned ID, provider/model if reported, worktree if
 
 If delegation fails, distinguish unsupported capability, quota, provider error, invalid arguments, permission issue, and child failure. Do not silently switch to parent execution for an L task. Safe read-only work may continue if useful, but implementation remains blocked until the planning gate is satisfied through an approved supported process.
 
+## Human decisions in child threads
+
+For a delegated planning task that needs user-owned decisions, preserve the interview as a blocking handoff. The child gathers facts first, then submits the entire currently answerable question frontier as one round through the live T3 pending-user-question mechanism when that mechanism is available. A pending question pauses the child; wait for it rather than treating the child's yielded output as a completed plan. Present the complete round to the user, collect the numbered answers, and answer that pending request on the same child thread so it can continue with its existing context. Use the runtime's supported pending-request tool and schema; do not invent one.
+
+If the child runtime cannot submit a pending question, require a structured `awaiting-user` result with the whole round, recommendations, settled context, and next action. Present it to the user and pause the workflow. After the user replies, send those answers to the same child thread before asking it to continue. Do not start a replacement planner or let the parent answer on the user's behalf. Keep dependent questions for later rounds, and do not mark planning decision-complete or cross an approval gate while required user decisions remain open.
+
 ## Provider handoff
 
 Before changing provider or context, update the durable workflow state with:

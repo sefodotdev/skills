@@ -1,6 +1,6 @@
 ---
 name: engineering-orchestrator
-description: "The sole entry point for engineering work. Inspect and classify tasks, enforce planning and approval gates, create and verify T3 child-thread delegation, coordinate GitHub, preserve workflow state across handoffs, and accept verified delivery."
+description: "Coordinate engineering work from repository intake through planning, implementation, verification, and PR acceptance."
 ---
 
 # Engineering Orchestrator

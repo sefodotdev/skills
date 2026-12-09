@@ -36,6 +36,8 @@ The planner child prompt must say:
 - inspect source and audit findings;
 - resolve material unknowns without asking the user to repeat known facts;
 - use `grill-with-docs` only for unresolved product requirements;
+- ask the whole currently answerable user-decision frontier in one round, and pause for the user's answers before resolving dependent decisions or calling the plan decision-complete;
+- use T3's live pending-user-question path when available; otherwise return the complete question round to the orchestrator, which must present it, pause, and relay the answers to this same planner child;
 - produce a decision-complete spec and proposed ticket graph;
 - return evidence, assumptions, alternatives, acceptance criteria, verification and risks.
 
