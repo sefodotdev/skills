@@ -154,10 +154,11 @@ A provider or model change never resets phase. If the incoming context has no ac
 Do not trust worker summaries alone. Inspect final diff and acceptance criteria; verify test commands/results; review runtime evidence for user-visible work; confirm issue/PR state and links; identify remaining risks. Run a project `verify-*` skill only when its feature map covers the changed surface. If no skill covers it, record that gap and recommend `setup-verification-skill`; accept only what available evidence supports. Do not merge or deploy without explicit approval.
 
 Before reporting completion, verify the acceptance checklist:
-- workflow state file exists and its phase is `accepted` (or the task was XS/S exempt);
+- any required workflow state file exists and is in phase `accepted`;
 - every implementation issue is linked from its PR (closing keyword or tracker-native link) and vice versa;
 - issues and PRs carry the repo's configured labels (`size:`, `risk:`, `type:`, `change:` or equivalent taxonomy);
 - all child/thread IDs and delegation ledger entries are recorded;
+- for user-visible work, runtime evidence exists at its recorded path, or, when no verification skill covers the change, the coverage gap is recorded in the workflow state if one exists or in the completion report if no workflow state was required;
 - local commits are pushed and the PR head matches the verified commit — "committed locally" is not "delivered".
 
 Report status precisely: distinguish **implemented locally**, **verified**, and **delivered to PR/tracker**. Never describe work as done on a PR when the commits have not been pushed.
@@ -167,6 +168,6 @@ Report status precisely: distinguish **implemented locally**, **verified**, and 
 Planner: Matt `wayfinder`, `grill-with-docs`, `prototype`, `research`, `domain-modeling`, `to-spec`, `to-tickets`; Pstack `how`, `why`, `architect`, `arena`, `blast-radius`, `interrogate` selectively.
 
 Executor: Matt `implement`, `implement-spec`, `diagnosing-bugs`, `tdd`, `code-review`, `pr`; relevant installed Pstack principles, `show-me-your-work`, `interrogate` selectively; project `verify-*` skill for covered user-visible surfaces.
-Setup (one-time per project): `setup-verification-skill` when no project-local verification skill covers the app's user-visible surfaces.
+Setup (one-time per project): `setup-verification-skill` when no project-local verification skill covers the app's user-visible surfaces. Use `maintain-verification-skill` on request. Run it automatically when app source files referenced by the feature map changed after the latest commit that changed the project's verify skill directory. Compare the changed paths with the map's source paths; if there is no committed verify-directory baseline or no source path list, run it only on request.
 
 Post-work: Matt `retro` for meaningful failures/builds; Pstack `reflect`/`correct` for durable/repeated lessons. Never invoke Pstack `poteto-mode` as an alternate coordinator.
