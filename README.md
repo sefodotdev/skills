@@ -102,6 +102,14 @@ To try a skill without installing it:
 npx skills@latest use sefodotdev/skills --skill engineering-orchestrator
 ```
 
+This repo is also a [Capy](https://capy.ai) plugin — `plugin.json` at the
+root declares every folder in `skills/`. Install it from Settings → MCP &
+plugins → From GitHub repository, or open:
+
+```text
+https://capy.ai/settings/mcp?github=https://github.com/sefodotdev/skills
+```
+
 Start any engineering task by invoking `engineering-orchestrator` — it
 routes to the right specialists itself.
 

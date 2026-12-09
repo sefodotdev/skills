@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "sefodotdev-skills",
+  "version": "1.0.0",
+  "description": "Engineering skills for coding agents: an orchestrator/planner/executor trio that routes the Matt Pocock and t3-pstack pipelines, plus review, design, mobile, TypeScript, and Higgsfield media skills.",
+  "author": {
+    "name": "sefodotdev",
+    "url": "https://github.com/sefodotdev"
+  },
+  "repository": "https://github.com/sefodotdev/skills",
+  "homepage": "https://skills.sh/sefodotdev/skills",
+  "keywords": [
+    "skills",
+    "engineering-workflow",
+    "code-review",
+    "orchestration",
+    "tdd",
+    "design"
+  ],
+  "extensions": {
+    "ai.capy": {
+      "displayName": "Sefo's Skills"
+    }
+  }
+}
