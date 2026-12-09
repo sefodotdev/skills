@@ -1,0 +1,5 @@
+interface:
+  display_name: "Setup Glossary"
+  short_description: "Seed a project's domain glossary"
+policy:
+  allow_implicit_invocation: false
