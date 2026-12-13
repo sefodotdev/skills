@@ -22,4 +22,4 @@ For broad UI work, include a route/viewport coverage matrix. Capture baseline be
 
 ## Post-work learning
 
-Matt `retro` for meaningful build/workflow failures; Pstack `reflect`/`correct` for durable/repeated lessons. Do not run all reflexively. Do not edit upstream specialist skills during normal execution.
+Matt `retro` belongs to the orchestrator, not to you: it fires per child thread on the orchestrator's mechanical triggers. Return the evidence it needs; do not run it yourself. Pstack `reflect`/`correct` for durable/repeated lessons. Do not run these reflexively. Do not edit upstream specialist skills during normal execution.
