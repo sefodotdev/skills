@@ -16,10 +16,25 @@ Matt TDD is canonical for planned features. Pstack TDD adds restraint: do not fo
 - Pstack `show-me-your-work` / `principle-prove-it-works`: concrete evidence against actual code/runtime, not compilation alone.
 - Classify findings as proven, likely, speculative. Fix proven defects and material likely risks; explain rejected speculative findings. Rerun affected checks.
 
+## Return evidence
+
+For an approved ticket graph executed by `implement-spec`, list every nested child separately in the executor's completion report, including exploration, implementer, merger, review, and other child roles. For each child, include:
+
+- child role;
+- identity and thread reference;
+- assigned brief or ticket reference;
+- outcome, including success or failure and any re-brief/re-dispatch or out-of-slice change;
+- verification status and the supporting evidence (or the missing/contradictory evidence);
+- the evidence the orchestrator needs to evaluate each §5 retro trigger: the child's report and diff, dispatch/steering history, assigned brief, and available runtime/turn/token records as applicable. The orchestrator owns each trigger evaluation and the retro disposition under its §5 procedure.
+
+Include every child, including successful children and children whose work was later integrated, replaced, or discarded. Do not infer that a trigger was absent from an aggregate outcome. The orchestrator independently evaluates the supplied evidence and records each child's final retro disposition under §5. An integration branch summary does not replace these per-child records, and no child may be hidden by the aggregate executor summary.
+
+This report supplies evidence for the orchestrator's §5 evaluation. The executor does not prescribe trigger evaluations or retro dispositions.
+
 ## UI/UX evidence
 
 For broad UI work, include a route/viewport coverage matrix. Capture baseline before changes and after implementation where feasible. Include desktop, tablet and mobile; key authenticated and unauthenticated journeys; loading/empty/error states where relevant. Verify keyboard/focus, contrast, responsive overflow, reduced motion and actual interaction behavior. Store screenshots in a reviewable location and link them in the PR. Do not commit huge binary screenshot sets without considering repo conventions and size; use PR attachments/artifacts if supported.
 
 ## Post-work learning
 
-Matt `retro` for meaningful build/workflow failures; Pstack `reflect`/`correct` for durable/repeated lessons. Do not run all reflexively. Do not edit upstream specialist skills during normal execution.
+Matt `retro` belongs to the orchestrator, not to you: it fires per child thread on the orchestrator's mechanical triggers. Return the evidence it needs; do not run it yourself. Pstack `reflect`/`correct` for durable/repeated lessons. Do not run these reflexively. Do not edit upstream specialist skills during normal execution.

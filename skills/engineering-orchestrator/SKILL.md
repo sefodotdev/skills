@@ -117,6 +117,16 @@ Every child receives a complete self-contained prompt: goal, context, source of 
 
 Use read-only child work for parallel audits/reviews. Use independent code writers only with isolated worktrees and non-overlapping ownership. Parent retains integration and acceptance authority.
 
+**Retro trigger.** After each child returns, invoke Matt `retro` on that child's slice when any trigger is `met` or `unknown`; skip only when every trigger is evidenced as `not met`. This is part of the approved orchestration workflow and does not require a separate user request. The retro skill may report recommendations, but implementing them is separate work and requires its own authorization:
+- it returned no evidence, or its report contradicts its own diff;
+- it had to be re-briefed or re-dispatched;
+- it touched files outside its assigned slice;
+- it burned far more turns or tokens than its slice warranted.
+
+Scope the retro to that child, never the whole session. It closes on the child's brief rather than on the code: a bad child usually means a bad brief, and the brief is your own output.
+
+**Record the disposition for every child.** For every direct or nested child, use its report and diff to record separately whether each §5 trigger applied—missing/contradictory evidence, re-brief or re-dispatch, out-of-slice changes, and disproportionate effort—and the supporting evidence for each `met`, `not met`, or `unknown` evaluation. Evaluate no-evidence/contradiction against the child's report and diff; re-brief/re-dispatch against dispatch and steering history; out-of-slice changes against the brief and diff; and disproportionate effort against the assigned slice and available runtime/turn/token records. Then mark retro `ran` or `not needed`; when it ran, link the retro result. Include nested `implement-spec` children individually; an aggregate executor outcome is not a disposition for its children. Keep this record in the workflow state. Run retro when any trigger is `met` or `unknown`; `not needed` is permitted only when every trigger is supported as `not met`.
+
 ## 6. GitHub tracking
 
 Read `docs/agents/issue-tracker.md` when present. GitHub is default otherwise. Use the exact configured operation path; avoid duplicate mutations via CLI and MCP.
@@ -158,6 +168,7 @@ Before reporting completion, verify the acceptance checklist:
 - every implementation issue is linked from its PR (closing keyword or tracker-native link) and vice versa;
 - issues and PRs carry the repo's configured labels (`size:`, `risk:`, `type:`, `change:` or equivalent taxonomy);
 - all child/thread IDs and delegation ledger entries are recorded;
+- every child that hit a retro trigger in §5 has had its retro run;
 - for user-visible work, runtime evidence exists at its recorded path, or, when no verification skill covers the change, the coverage gap is recorded in the workflow state if one exists or in the completion report if no workflow state was required;
 - local commits are pushed and the PR head matches the verified commit — "committed locally" is not "delivered".
 
@@ -170,4 +181,4 @@ Planner: Matt `wayfinder`, `grill-with-docs`, `prototype`, `research`, `domain-m
 Executor: Matt `implement`, `implement-spec`, `diagnosing-bugs`, `tdd`, `code-review`, `pr`; relevant installed Pstack principles, `show-me-your-work`, `interrogate` selectively; project `verify-*` skill for covered user-visible surfaces.
 Setup (one-time per project): `setup-verification-skill` when no project-local verification skill covers the app's user-visible surfaces. Use `maintain-verification-skill` on request. Run it automatically when app source files referenced by the feature map changed after the latest commit that changed the project's verify skill directory. Compare the changed paths with the map's source paths; if there is no committed verify-directory baseline or no source path list, run it only on request.
 
-Post-work: Matt `retro` for meaningful failures/builds; Pstack `reflect`/`correct` for durable/repeated lessons. Never invoke Pstack `poteto-mode` as an alternate coordinator.
+Post-work: Matt `retro` on any child that hit a trigger in §5; Pstack `reflect`/`correct` for durable/repeated lessons. Never invoke Pstack `poteto-mode` as an alternate coordinator.
