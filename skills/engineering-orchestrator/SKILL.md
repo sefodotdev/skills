@@ -105,10 +105,14 @@ A checklist/task manager (`manage_task`, TODO list, plan mode, or similar) is no
 
 Read `references/t3-context-and-delegation.md` and current T3-injected instructions. Inspect actual available tool schemas/capabilities before use. Do not invent `delegate_task`, `subagent`, tool arguments, provider IDs, model slugs, or worktree flags.
 
+Before dispatch, select and record each child's effective runtime mode and authorization basis. Reuse a previously authorized mode only when the user's authorization covers that child, its worktree/resources, operations, and scope; otherwise choose the least-privileged mode supported by the live runtime. Report any runtime prompt that blocks otherwise authorized work, including the action needed to proceed. A runtime mode never waives T3 tool-level approval requirements.
+
 For every delegation, record:
 - mechanism actually used;
 - returned child/thread/subagent ID;
 - provider/model only if reported by runtime;
+- effective runtime mode and user authorization basis, or why the least-privileged mode was selected;
+- any blocking runtime prompt and the action needed to proceed;
 - task prompt or concise handoff reference;
 - worktree/branch only if runtime confirms it;
 - result/artifact and verification status.

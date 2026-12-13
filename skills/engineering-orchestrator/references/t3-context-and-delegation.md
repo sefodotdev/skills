@@ -13,6 +13,24 @@ Determine which of the following are actually supported now:
 
 Use the mechanism T3 explicitly recommends for the active provider and task. If multiple mechanisms exist, prefer T3-managed delegation when cross-provider routing or T3 worktree isolation is needed; use provider-native subagents only when the live instructions say they are supported and suitable.
 
+## Runtime mode and authorization
+
+For each child, choose its effective runtime mode before dispatch and record that mode with its authorization basis. Use the live runtime's supported modes; do not assume a mode exists from another provider or session.
+
+- Propagate a previously authorized mode only when the user's authorization covers this child and its assigned operations, worktree/resources, and scope. Authorization for a task does not by itself authorize broader filesystem access, external side effects, or a more permissive mode.
+- When that authorization does not cover the child or its requested operations, choose the least-privileged supported mode that fits the authorized work. For read-only work, use a supported read-only mode; if none exists, use the least-privileged available mode and constrain the task to inspection. Do not enable edits or broader access without authorization.
+- Record the effective mode and a concise basis, such as the user's explicit approval for edits within the assigned isolated worktree, or the absence of edit authorization for a read-only audit.
+- If a runtime prompt blocks work that the user has already authorized, report what the prompt blocks and what action is needed. Do not silently change modes, retry with broader access, or characterize the prompt as approved.
+- Runtime-mode selection does not satisfy or bypass T3 tool-level approval requirements. If a T3 tool requires approval, that approval remains required even when the user authorized the underlying task and the selected runtime mode permits it.
+
+Examples:
+
+| Child assignment | Effective mode selection | Authorization basis to record |
+|---|---|---|
+| A child is authorized to edit specified files in its isolated worktree. | Select the least-privileged supported mode that permits those edits, such as `auto-accept-edits` only when the live runtime supports it and the authorization covers those edits. | The user's explicit authorization for the listed edits in that worktree; note any excluded operations such as push or deployment. |
+| A child is assigned a read-only audit, or edit authorization is absent. | Select a supported read-only mode; if unavailable, select the least-privileged supported mode and keep the assignment read-only (for an editing-capable dispatch, require approval before edits). | The read-only assignment, or that no authorization for edits was provided. |
+| A runtime prompt stops an authorized child from proceeding. | Keep the selected mode; do not escalate it to dismiss the prompt. | Record the blocked operation, the prompt/action needed, and that the task authorization does not replace the pending T3 approval. |
+
 ## What counts as delegation
 
 Delegation is valid only if the runtime confirms a distinct child context/thread or provider-native subagent and returns an identifier/result.

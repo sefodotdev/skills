@@ -41,8 +41,8 @@
 - Approval evidence (date and exact user decision summary):
 
 ## Delegation ledger
-| Role | Mechanism | Child/thread ID | Provider/model | Worktree/branch | Status | Artifact/result |
-|---|---|---|---|---|---|---|
+| Role | Mechanism | Child/thread ID | Provider/model | Worktree/branch | Effective runtime mode | Authorization basis | Blocking prompt/action | Status | Artifact/result |
+|---|---|---|---|---|---|---|---|---|---|
 
 ## Workspace snapshot
 - `git status` summary:
