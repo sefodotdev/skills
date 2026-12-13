@@ -125,6 +125,8 @@ Use read-only child work for parallel audits/reviews. Use independent code write
 
 Scope the retro to that child, never the whole session. It closes on the child's brief rather than on the code: a bad child usually means a bad brief, and the brief is your own output.
 
+**Record the disposition for every child.** For every direct or nested child, use its report and diff to record separately whether each §5 trigger applied—missing/contradictory evidence, re-brief or re-dispatch, out-of-slice changes, and disproportionate effort—and the supporting evidence for each `met`, `not met`, or `unknown` evaluation. Then mark retro `ran` or `not needed`; when it ran, link the retro result. Include nested `implement-spec` children individually; an aggregate executor outcome is not a disposition for its children. Keep this record in the workflow state. A `not needed` decision must show evidence that no trigger applied; `unknown` evidence does not justify skipping retro.
+
 ## 6. GitHub tracking
 
 Read `docs/agents/issue-tracker.md` when present. GitHub is default otherwise. Use the exact configured operation path; avoid duplicate mutations via CLI and MCP.

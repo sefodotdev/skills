@@ -16,6 +16,20 @@ Matt TDD is canonical for planned features. Pstack TDD adds restraint: do not fo
 - Pstack `show-me-your-work` / `principle-prove-it-works`: concrete evidence against actual code/runtime, not compilation alone.
 - Classify findings as proven, likely, speculative. Fix proven defects and material likely risks; explain rejected speculative findings. Rerun affected checks.
 
+## Return evidence
+
+For an approved ticket graph executed by `implement-spec`, list every nested implementer child separately in the executor's completion report. For each child, include:
+
+- identity and thread reference;
+- assigned brief or ticket reference;
+- outcome, including success or failure and any re-brief/re-dispatch or out-of-slice change;
+- verification status and the supporting evidence (or the missing/contradictory evidence);
+- an explicit evaluation of each orchestrator §5 retro trigger, with evidence for `met`, `not met`, or `unknown`: no evidence or a report contradicting the diff; re-brief/re-dispatch; changes outside the assigned slice; and effort far beyond what the slice warranted.
+
+Include every child, including successful children and children whose work was later integrated, replaced, or discarded. Do not infer that a trigger was absent from an aggregate outcome. The orchestrator owns the independent trigger evaluation and final disposition; its record for each child must say `ran` or `not needed`, and include a retro result reference when `ran`. An integration branch summary does not replace these per-child records, and no child may be hidden by the aggregate executor summary.
+
+This report gives the orchestrator the evidence needed to evaluate the retro triggers in its delegation procedure. The executor supplies the evidence; the orchestrator owns the trigger evaluation and retro disposition.
+
 ## UI/UX evidence
 
 For broad UI work, include a route/viewport coverage matrix. Capture baseline before changes and after implementation where feasible. Include desktop, tablet and mobile; key authenticated and unauthenticated journeys; loading/empty/error states where relevant. Verify keyboard/focus, contrast, responsive overflow, reduced motion and actual interaction behavior. Store screenshots in a reviewable location and link them in the PR. Do not commit huge binary screenshot sets without considering repo conventions and size; use PR attachments/artifacts if supported.

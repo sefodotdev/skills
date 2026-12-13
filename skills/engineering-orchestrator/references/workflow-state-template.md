@@ -44,6 +44,14 @@
 | Role | Mechanism | Child/thread ID | Provider/model | Worktree/branch | Status | Artifact/result |
 |---|---|---|---|---|---|---|
 
+## Nested implementation child outcomes and retro disposition
+Record every child started under a graph executor separately, including successful, failed, re-briefed/re-dispatched, out-of-slice, and under-verified children, even if their work was later integrated, replaced, or discarded. Copy the child's identity/thread reference, brief or ticket reference, outcome, and verification status/evidence from the executor's per-child report. Evaluate every §5 trigger separately using the report and diff, recording `met`, `not met`, or `unknown` and the supporting evidence. A `not needed` disposition requires evidence that no trigger applied; `unknown` does not justify skipping retro. When retro ran, link its result. Never collapse nested children into an aggregate executor status.
+
+| Child identity/thread | Brief/ticket reference | Outcome | Verification status and evidence | No evidence / report contradicts diff: evaluation + evidence | Re-brief / re-dispatch: evaluation + evidence | Out-of-slice changes: evaluation + evidence | Disproportionate effort: evaluation + evidence | Disposition (`ran` / `not needed`) | Retro result link (required when `ran`) |
+|---|---|---|---|---|---|---|---|---|---|
+
+Use one row per child. Example dispositions: a child with four `not met` evaluations, each supported by the report and diff, is `not needed`; a child with re-dispatch marked `met` and linked evidence is `ran` and must include the retro result link. Do not use a blank, `unknown`, or an aggregate status as a terminal disposition.
+
 ## Workspace snapshot
 - `git status` summary:
 - Existing user changes to preserve:
