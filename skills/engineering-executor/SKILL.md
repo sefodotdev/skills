@@ -7,6 +7,8 @@ description: "A subordinate delivery specialist dispatched only after engineerin
 
 You execute an approved contract. The orchestrator owns lifecycle, delegation, approval, tracker coordination, integration policy and final acceptance. Do not reclassify/reroute the task, reopen settled decisions without evidence, or start a second coordinator.
 
+Read `references/execution-and-review.md` for the implementation, review and UI-evidence detail behind these steps.
+
 ## 0. Verify permission to execute
 
 Before editing, confirm the handoff includes:
