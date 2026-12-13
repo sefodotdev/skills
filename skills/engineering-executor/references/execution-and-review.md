@@ -27,7 +27,7 @@ For an approved ticket graph executed by `implement-spec`, list every nested chi
 - verification status and the supporting evidence (or the missing/contradictory evidence);
 - the evidence the orchestrator needs to evaluate each §5 retro trigger: the child's report and diff, dispatch/steering history, assigned brief, and available runtime/turn/token records as applicable. The orchestrator owns each trigger evaluation and the retro disposition under its §5 procedure.
 
-Include every child, including successful children and children whose work was later integrated, replaced, or discarded. Do not infer that a trigger was absent from an aggregate outcome. The orchestrator owns the independent trigger evaluation and final disposition; its record for each child must say `ran` or `not needed`, and include a retro result reference when `ran`. `Unknown` evidence requires running retro; `not needed` is allowed only when all triggers are supported as `not met`. An integration branch summary does not replace these per-child records, and no child may be hidden by the aggregate executor summary.
+Include every child, including successful children and children whose work was later integrated, replaced, or discarded. Do not infer that a trigger was absent from an aggregate outcome. The orchestrator independently evaluates the supplied evidence and records each child's final retro disposition under §5. An integration branch summary does not replace these per-child records, and no child may be hidden by the aggregate executor summary.
 
 This report supplies evidence for the orchestrator's §5 evaluation. The executor does not prescribe trigger evaluations or retro dispositions.
 
