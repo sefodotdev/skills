@@ -44,6 +44,8 @@
 | Role | Mechanism | Child/thread ID | Provider/model | Worktree/branch | Effective runtime mode | Authorization basis | Blocking prompt/action | Status | Artifact/result |
 |---|---|---|---|---|---|---|---|---|---|
 
+Use `active` only while the delegate is still working. Record a terminal outcome when it ends. A failed delegate's entry is not closed until its recovery or replacement outcome is recorded; record any replacement as its own row. Before changing the parent phase to `accepted`, reconcile this ledger with actual delegate state and confirm that no row is `active`. Parent phase and ledger statuses must agree with observed work.
+
 ## Nested child outcomes and retro disposition
 Record every child started under a graph executor separately, including exploration, implementer, merger, review, and other child roles; record successful, failed, re-briefed/re-dispatched, out-of-slice, and under-verified outcomes even if work was later integrated, replaced, or discarded. Copy each child's role, identity/thread reference, brief or ticket reference, outcome, and verification status/evidence from the executor's per-child report. Apply the trigger evaluation and retro disposition procedure in orchestrator §5 to each child, and record the evaluation, evidence, disposition, and retro result (when run) in the table below. Never collapse nested children into an aggregate executor status.
 
@@ -60,8 +62,15 @@ Use one row per child role and identity. The table records §5's procedure; do n
 - Processes/background tasks to inspect:
 
 ## Verification
-| Criterion | Evidence/command | Result | Remaining issue |
+| Criterion | Evidence/command | Status (`passed` / `failed/unmet` / `not run` / `waived`) | Result and evidence location | Remaining issue |
 |---|---|---|---|
+
+Record every required criterion with exactly one status from the listed set. `failed/unmet` and `not run` block acceptance unless a user-authored waiver names that criterion and states the decision to waive it; record the user's source and the waiver evidence. A baseline failure that remains unchanged is still `failed/unmet`, not a waiver. If a criterion or instruction requires CLI fixture/output inspection, record the command and fixture and save the inspected output at the evidence location. A prose summary without the required saved output does not satisfy that criterion.
+
+Illustrative acceptance cases:
+- A required check recorded as `not run` blocks acceptance. The fact that the same check was already failing on the baseline does not change that result.
+- A user-authored decision naming “integration smoke check” and explicitly waiving it permits that criterion to be recorded as `waived`; an agent-authored rationale or a waiver that does not name the criterion does not.
+- An `active` delegate blocks acceptance. If it fails and is replaced, record the failure's recovery/replacement outcome and add the replacement as a separate ledger row; reconcile both rows with the parent phase before acceptance.
 
 ## Risks / unresolved questions
 -
