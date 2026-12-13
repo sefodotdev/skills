@@ -18,8 +18,9 @@ Matt TDD is canonical for planned features. Pstack TDD adds restraint: do not fo
 
 ## Return evidence
 
-For an approved ticket graph executed by `implement-spec`, list every nested implementer child separately in the executor's completion report. For each child, include:
+For an approved ticket graph executed by `implement-spec`, list every nested child separately in the executor's completion report, including exploration, implementer, merger, review, and other child roles. For each child, include:
 
+- child role;
 - identity and thread reference;
 - assigned brief or ticket reference;
 - outcome, including success or failure and any re-brief/re-dispatch or out-of-slice change;

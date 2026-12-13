@@ -1,10 +1,9 @@
 ---
 name: retro
-description: "Conduct a retrospective on a coding session."
-disable-model-invocation: true
+description: "Conduct a retrospective when the user or orchestrator requests one, especially after a child meets a documented workflow trigger. Use the named child or session as the scope and report environment improvements without implementing them."
 ---
 
-The user has asked for a **retrospective**. You are suggesting improvements to the coding agent's **environment** to improve future runs.
+The user or orchestrator has requested a **retrospective** for the named child or coding session. Suggest improvements to the coding agent's **environment** for future runs; do not implement those suggestions as part of the retrospective.
 
 ## Steps
 

@@ -117,7 +117,7 @@ Every child receives a complete self-contained prompt: goal, context, source of 
 
 Use read-only child work for parallel audits/reviews. Use independent code writers only with isolated worktrees and non-overlapping ownership. Parent retains integration and acceptance authority.
 
-**Retro trigger.** After each child returns, run Matt `retro` on that child's slice when any of these is true; otherwise skip, with no extra reads:
+**Retro trigger.** After each child returns, invoke Matt `retro` on that child's slice when any of these is `met` or `unknown`; skip only when every trigger is evidenced as `not met`, with no extra reads. This is part of the approved orchestration workflow and does not require a separate user request. The retro skill may report recommendations, but implementing them is separate work and requires its own authorization:
 - it returned no evidence, or its report contradicts its own diff;
 - it had to be re-briefed or re-dispatched;
 - it touched files outside its assigned slice;

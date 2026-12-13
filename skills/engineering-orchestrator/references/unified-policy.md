@@ -34,7 +34,7 @@
 | Verification upkeep | `maintain-verification-skill` | Orchestrator | On request, or automatically when app source paths referenced by the feature map changed after the latest commit affecting the verify skill directory; without a committed baseline or mapped source paths, request only. Edits stay within the verify skill directory |
 | PR | Matt `pr` | Executor | Does not merge |
 | Teaching | Matt `teach` | Orchestrator routes | Canonical; preserve workspace |
-| Retro | Matt `retro`; Pstack `reflect`/`correct` | Orchestrator | `retro` runs per child thread on the orchestrator's mechanical triggers, default skip; `reflect`/`correct` for durable/repeated lessons only |
+| Retro | Matt `retro`; Pstack `reflect`/`correct` | Orchestrator | Invoke `retro` per child when any mechanical trigger is `met` or `unknown`; skip only when every trigger is evidenced as `not met`. A separate user request is not required for this approved workflow step. `reflect`/`correct` remain for durable/repeated lessons only |
 
 ## Non-negotiable conflict resolutions
 
