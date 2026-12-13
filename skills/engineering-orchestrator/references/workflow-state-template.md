@@ -41,8 +41,8 @@
 - Approval evidence (date and exact user decision summary):
 
 ## Delegation ledger
-| Role | Mechanism | Child/thread ID | Provider/model | Worktree/branch | Status | Artifact/result |
-|---|---|---|---|---|---|---|
+| Role | Mechanism | Child/thread ID | Provider/model | Worktree/branch | Effective runtime mode | Authorization basis | Blocking prompt/action | Status | Artifact/result |
+|---|---|---|---|---|---|---|---|---|---|
 
 ## Nested child outcomes and retro disposition
 Record every child started under a graph executor separately, including exploration, implementer, merger, review, and other child roles; record successful, failed, re-briefed/re-dispatched, out-of-slice, and under-verified outcomes even if work was later integrated, replaced, or discarded. Copy each child's role, identity/thread reference, brief or ticket reference, outcome, and verification status/evidence from the executor's per-child report. Apply the trigger evaluation and retro disposition procedure in orchestrator §5 to each child, and record the evaluation, evidence, disposition, and retro result (when run) in the table below. Never collapse nested children into an aggregate executor status.
