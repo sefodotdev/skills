@@ -172,6 +172,10 @@ Before reporting completion, verify the acceptance checklist:
 - for user-visible work, runtime evidence exists at its recorded path, or, when no verification skill covers the change, the coverage gap is recorded in the workflow state if one exists or in the completion report if no workflow state was required;
 - local commits are pushed and the PR head matches the verified commit — "committed locally" is not "delivered".
 
+**Verification is a blocking acceptance gate.** For every required verification criterion, record exactly one status in workflow state: `passed`, `failed/unmet`, `not run`, or `waived`. Include the command or check, its result, and an evidence location where applicable. Required criteria marked `failed/unmet` or `not run` block acceptance. A waiver counts only when the user authored it and it names the specific criterion and the decision to waive it; record the source of that decision. An unchanged baseline failure is still a failure, not a waiver. When the instructions or criterion require CLI fixture/output inspection, record the command and fixture and save the inspected output as evidence; a summary alone is insufficient.
+
+**Delegate state is also an acceptance gate.** Acceptance is blocked while any direct or nested delegate is `active`. A failed delegate may be closed only after workflow state records the recovery or replacement outcome; if work is reassigned, record the replacement as a separate delegate and track its status. Keep the parent workflow phase and delegate ledger consistent with observed work: do not mark the workflow `accepted` while a ledger entry is active, and do not leave a delegate active after its work has ended. Reconcile the parent state and all ledger entries before acceptance.
+
 Report status precisely: distinguish **implemented locally**, **verified**, and **delivered to PR/tracker**. Never describe work as done on a PR when the commits have not been pushed.
 
 ## Specialist routing
