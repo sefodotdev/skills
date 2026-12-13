@@ -117,7 +117,7 @@ Every child receives a complete self-contained prompt: goal, context, source of 
 
 Use read-only child work for parallel audits/reviews. Use independent code writers only with isolated worktrees and non-overlapping ownership. Parent retains integration and acceptance authority.
 
-**Retro trigger.** After each child returns, dispatch a fresh read-only retrospective child for that child's slice when any trigger is `met` or `unknown`; skip only when every trigger is evidenced as `not met`. The `retro` skill is user-invoked-only, so the orchestrator uses this supported alternative: give the retrospective child a self-contained brief to follow `skills/retro/SKILL.md` for the named child, and pass the child report, diff, dispatch history, and relevant usage evidence. This is part of the approved orchestration workflow and does not require a separate user request. The retrospective child returns environment recommendations; implementing them is separate work and requires its own authorization. If no supported child mechanism is available, keep the retro disposition open and report the blocker instead of claiming it ran:
+**Retro trigger.** After each child returns, invoke Matt `retro` on that child's slice when any trigger is `met` or `unknown`; skip only when every trigger is evidenced as `not met`. This is part of the approved orchestration workflow and does not require a separate user request. The retro skill may report recommendations, but implementing them is separate work and requires its own authorization:
 - it returned no evidence, or its report contradicts its own diff;
 - it had to be re-briefed or re-dispatched;
 - it touched files outside its assigned slice;
@@ -181,4 +181,4 @@ Planner: Matt `wayfinder`, `grill-with-docs`, `prototype`, `research`, `domain-m
 Executor: Matt `implement`, `implement-spec`, `diagnosing-bugs`, `tdd`, `code-review`, `pr`; relevant installed Pstack principles, `show-me-your-work`, `interrogate` selectively; project `verify-*` skill for covered user-visible surfaces.
 Setup (one-time per project): `setup-verification-skill` when no project-local verification skill covers the app's user-visible surfaces. Use `maintain-verification-skill` on request. Run it automatically when app source files referenced by the feature map changed after the latest commit that changed the project's verify skill directory. Compare the changed paths with the map's source paths; if there is no committed verify-directory baseline or no source path list, run it only on request.
 
-Post-work: run the read-only retrospective procedure on any child that hit a trigger in §5; Pstack `reflect`/`correct` for durable/repeated lessons. Never invoke Pstack `poteto-mode` as an alternate coordinator.
+Post-work: Matt `retro` on any child that hit a trigger in §5; Pstack `reflect`/`correct` for durable/repeated lessons. Never invoke Pstack `poteto-mode` as an alternate coordinator.
