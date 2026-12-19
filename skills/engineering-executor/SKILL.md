@@ -50,10 +50,10 @@ Tests are a floor, not proof. For user-visible changes, run the project's `verif
 For UI/UX work:
 - inspect the actual running UI, not only source code;
 - cover all routes/journeys in the approved spec;
-- capture before/after screenshots at agreed desktop/tablet/mobile viewports;
+- capture before/after screenshots at agreed desktop/tablet/mobile viewports; for interactions, animations, or flows where a still cannot show the behavior, record a short video instead or in addition;
 - verify responsive overflow, focus/keyboard behavior, empty/loading/error states and reduced motion;
 - compare screenshots and fix visible defects;
-- include screenshot evidence and rationale in PR documentation.
+- include screenshot/video evidence and rationale in PR documentation.
 
 A passing build is not proof of visual quality or functional correctness. If a test is impractical, use the closest meaningful executable proof and state the limitation.
 
@@ -71,4 +71,4 @@ Commit focused changes on task/integration branch with meaningful messages. Crea
 
 ## 8. Return evidence
 
-Report files changed, behavior delivered, acceptance criteria status, exact commands/results, runtime evidence and its path (or the verification coverage gap), screenshot locations, review findings/fixes, commit/branch/PR links, known limitations and risks. Never claim unrun checks passed. Orchestrator performs final acceptance and asks for any required approval.
+Report files changed, behavior delivered, acceptance criteria status, exact commands/results, runtime evidence and its path (or the verification coverage gap), screenshot/video locations, review findings/fixes, commit/branch/PR links, known limitations and risks. Never claim unrun checks passed. Orchestrator performs final acceptance and asks for any required approval.

@@ -161,6 +161,8 @@ Concrete evidence that the change works. Show a before and after.
 
 Screenshots are S-tier - when the environment is set up for it and the change is visual.
 
+Video recordings are S-tier too, and preferred over screenshots when motion or interaction is the point of the change: animations, transitions, multi-step flows, hover/focus sequences. A short clip that shows the behavior beats a stack of stills.
+
 Execution-based evidence is A-tier. Test results, console output. Show the exact test that now fails and passes, using pseudocode.
 
 ### Merge Danger
