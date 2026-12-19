@@ -33,7 +33,7 @@ This report supplies evidence for the orchestrator's §5 evaluation. The executo
 
 ## UI/UX evidence
 
-For broad UI work, include a route/viewport coverage matrix. Capture baseline before changes and after implementation where feasible. Include desktop, tablet and mobile; key authenticated and unauthenticated journeys; loading/empty/error states where relevant. Verify keyboard/focus, contrast, responsive overflow, reduced motion and actual interaction behavior. Store screenshots in a reviewable location and link them in the PR. Do not commit huge binary screenshot sets without considering repo conventions and size; use PR attachments/artifacts if supported.
+For broad UI work, include a route/viewport coverage matrix. Capture baseline before changes and after implementation where feasible. Include desktop, tablet and mobile; key authenticated and unauthenticated journeys; loading/empty/error states where relevant. Verify keyboard/focus, contrast, responsive overflow, reduced motion and actual interaction behavior. Store screenshots (or short videos where motion/interaction is the point — animations, transitions, multi-step flows) in a reviewable location and link them in the PR. Do not commit huge binary media sets without considering repo conventions and size; use PR attachments/artifacts if supported.
 
 ## Post-work learning
 
